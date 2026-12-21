@@ -1,0 +1,9 @@
+{
+  "name": "academia-estrellas",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --minify --loader:.svg=text --loader:.svgpart=text --outfile=game.js"
+  },
+  "devDependencies": { "esbuild": "^0.28.2" }
+}

@@ -1,0 +1,76 @@
+<div class="lw" data-k="4"><svg id="L0" class="layer" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0830"/><stop offset=".45" stop-color="#2e1d78"/><stop offset=".75" stop-color="#6a45b8"/><stop offset="1" stop-color="#d98ac6"/></linearGradient>
+<radialGradient id="moonGlow"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".2" stop-color="#ffe9b8" stop-opacity=".35"/><stop offset="1" stop-color="#b48cf0" stop-opacity="0"/></radialGradient>
+<radialGradient id="moon" cx=".4" cy=".4"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#f5e6c4"/></radialGradient>
+<linearGradient id="aur1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5af0c8" stop-opacity="0"/><stop offset=".3" stop-color="#5af0c8" stop-opacity=".55"/><stop offset=".7" stop-color="#b48cf0" stop-opacity=".5"/><stop offset="1" stop-color="#ff9ccf" stop-opacity="0"/></linearGradient>
+<filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<g id="stars"></g>
+<g transform="translate(560 -10)"><circle cx="300" cy="170" r="230" fill="url(#moonGlow)"/>
+<circle cx="300" cy="170" r="54" fill="url(#moon)"/>
+<circle cx="280" cy="156" r="9" fill="#efdcb8" opacity=".6"/><circle cx="316" cy="190" r="12" fill="#efdcb8" opacity=".5"/><circle cx="324" cy="150" r="5" fill="#efdcb8" opacity=".6"/></g>
+<g filter="url(#soft)"><path d="M-100 250 C 200 120 500 300 800 180 S 1300 120 1700 230 L 1700 300 C 1300 190 1000 260 800 250 S 200 200 -100 330 Z" fill="url(#aur1)" opacity=".7"/></g>
+</svg></div>
+<div class="lw" data-k="9"><svg id="L1" class="layer" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="mt1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3fa8"/><stop offset="1" stop-color="#8a64c8"/></linearGradient>
+<linearGradient id="mt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d2a86"/><stop offset="1" stop-color="#6a4ab0"/></linearGradient>
+</defs>
+<path d="M0 640 L 120 540 L 210 590 L 340 470 L 470 580 L 560 520 L 700 610 L 820 530 L 960 600 L 1080 500 L 1220 590 L 1340 520 L 1470 600 L 1600 540 L 1600 900 L 0 900 Z" fill="url(#mt1)" opacity=".75"/>
+<path d="M340 470 L 370 500 L 350 498 L 330 512 L 318 492 Z M 1080 500 L 1110 528 L 1088 524 L 1070 536 L 1060 514 Z" fill="#e6dcff" opacity=".7"/>
+<path d="M0 700 L 160 620 L 300 680 L 430 600 L 600 690 L 760 640 L 900 700 L 1060 630 L 1200 690 L 1380 620 L 1600 690 L 1600 900 L 0 900 Z" fill="url(#mt2)"/>
+</svg></div>
+<div class="lw" data-k="16"><svg id="L2" class="layer floatL" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5cc0"/><stop offset=".5" stop-color="#4a3290"/><stop offset="1" stop-color="#2a1a60"/></linearGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ff0c8"/><stop offset="1" stop-color="#4ab894"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbb8f4"/><stop offset=".4" stop-color="#f1eaff"/><stop offset="1" stop-color="#a990e0"/></linearGradient>
+<linearGradient id="roof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f8ef0"/><stop offset=".45" stop-color="#5b6fe0"/><stop offset="1" stop-color="#3a46b0"/></linearGradient>
+<linearGradient id="roofP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98af0"/><stop offset=".45" stop-color="#a060e0"/><stop offset="1" stop-color="#7040b8"/></linearGradient>
+<radialGradient id="win"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffd86b"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".45"/><stop offset="1" stop-color="#b48cf0" stop-opacity="0"/></radialGradient>
+<linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff" stop-opacity=".95"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></linearGradient>
+<g id="tw"><rect x="-22" y="0" width="44" height="150" fill="url(#wall)"/><path d="M-30 4 L 0 -70 L 30 4 Z" fill="url(#roof)"/><rect x="-28" y="0" width="56" height="10" fill="#d8c8ff"/><ellipse cx="0" cy="45" rx="9" ry="13" fill="#3a2a7a"/><ellipse cx="0" cy="45" rx="7" ry="11" fill="url(#win)"/><ellipse cx="0" cy="95" rx="7" ry="10" fill="url(#win)"/></g>
+</defs>
+<g>
+<circle cx="1120" cy="330" r="330" fill="url(#halo)"/>
+<path d="M1140 470 C 1150 560 1146 640 1150 760" stroke="url(#fall)" stroke-width="26" fill="none" />
+<path d="M880 440 C 900 520 980 600 1080 660 C 1100 700 1120 760 1130 800 C 1150 740 1180 690 1220 650 C 1300 590 1360 520 1370 440 Z" fill="url(#rock)"/>
+<path d="M960 520 L 976 560 L 958 556 Z M 1250 560 L 1270 600 L 1248 594 Z M 1100 700 L 1112 740 L 1094 732 Z" fill="#8fd3ff" opacity=".8"/>
+<ellipse cx="1125" cy="440" rx="250" ry="34" fill="url(#grass)"/>
+<path d="M880 444 C 900 470 930 462 950 476 C 970 462 1000 478 1030 470 C 1060 482 1100 472 1130 480 C 1170 470 1200 482 1240 472 C 1280 480 1320 466 1370 444 Z" fill="#3fa888"/>
+<use href="#tw" transform="translate(990 290) scale(.9)"/>
+<use href="#tw" transform="translate(1260 300) scale(.85)"/>
+<rect x="1030" y="320" width="200" height="120" fill="url(#wall)"/>
+<path d="M1020 324 L 1130 260 L 1240 324 Z" fill="url(#roofP)"/>
+<path d="M1100 440 L 1100 390 C 1100 370 1160 370 1160 390 L 1160 440 Z" fill="#3a2a7a"/>
+<path d="M1106 440 L 1106 392 C 1106 378 1154 378 1154 392 L 1154 440 Z" fill="#ffcf6a" opacity=".55"/>
+<g fill="url(#win)"><ellipse cx="1060" cy="370" rx="9" ry="13"/><ellipse cx="1200" cy="370" rx="9" ry="13"/></g>
+<use href="#tw" transform="translate(1130 150) scale(1.15)"/>
+<use href="#tw" transform="translate(1060 230) scale(.65)"/>
+<use href="#tw" transform="translate(1205 225) scale(.7)"/>
+<g class="flag"><path d="M1130 70 L 1130 30" stroke="#fff" stroke-width="3"/><path d="M1130 30 C 1150 34 1160 30 1176 36 C 1160 42 1150 40 1130 46 Z" fill="#ff9ccf"/></g>
+<circle cx="1130" cy="76" r="7" fill="#ffd86b"/>
+</g>
+</svg></div>
+<div class="lw" data-k="24"><svg id="L3" class="layer" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="cl" cx=".5" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9c6f4"/></radialGradient>
+<g id="cloud"><circle cx="0" cy="0" r="60" fill="url(#cl)"/><circle cx="70" cy="-20" r="75" fill="url(#cl)"/><circle cx="150" cy="5" r="60" fill="url(#cl)"/><circle cx="-60" cy="20" r="44" fill="url(#cl)"/><rect x="-100" y="20" width="300" height="60" fill="#e6d8fa"/></g></defs>
+<g class="drift" opacity=".92"><use href="#cloud" transform="translate(120 800) scale(1.3)"/><use href="#cloud" transform="translate(620 830) scale(1.6)"/><use href="#cloud" transform="translate(1180 800) scale(1.4)"/><use href="#cloud" transform="translate(1580 830) scale(1.5)"/><use href="#cloud" transform="translate(1900 810) scale(1.3)"/></g>
+</svg></div>
+<div class="lw" data-k="34"><svg id="L4" class="layer" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fc49e"/><stop offset=".4" stop-color="#2f8f7c"/><stop offset="1" stop-color="#1d5a5e"/></linearGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#fff3c0"/><stop offset=".3" stop-color="#ffd86b" stop-opacity=".7"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient>
+<radialGradient id="mush"><stop offset="0" stop-color="#bff0ff"/><stop offset="1" stop-color="#5ab0f0"/></radialGradient>
+<radialGradient id="mglow"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".6"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></radialGradient></defs>
+<path d="M-50 760 C 150 690 420 680 640 720 C 760 742 820 790 860 900 L -50 900 Z" fill="url(#hill)"/>
+<path d="M-50 760 C 150 690 420 680 640 720 C 760 742 820 790 860 900" stroke="#9ff5d4" stroke-width="5" fill="none" opacity=".6"/>
+<path d="M1600 800 C 1450 770 1300 790 1200 900 L 1600 900 Z" fill="url(#hill)"/>
+<g id="lampPost" transform="translate(110 700)"><circle cx="0" cy="-150" r="90" fill="url(#lamp)" class="pulse"/><rect x="-5" y="-140" width="10" height="150" rx="4" fill="#2a1d5c"/><path d="M-16 -150 L 16 -150 L 10 -176 L -10 -176 Z" fill="#2a1d5c"/><rect x="-12" y="-168" width="24" height="18" rx="4" fill="#fff0b0"/></g>
+<g transform="translate(700 760)"><circle r="60" fill="url(#mglow)" class="pulse"/><rect x="-5" y="-10" width="10" height="26" rx="5" fill="#e6f6ff"/><path d="M-26 -8 C -26 -34 26 -34 26 -8 Z" fill="url(#mush)"/><circle cx="-8" cy="-20" r="3.5" fill="#fff"/><circle cx="8" cy="-16" r="2.5" fill="#fff"/></g>
+<g transform="translate(1390 800)"><circle r="50" fill="url(#mglow)" class="pulse"/><rect x="-4" y="-8" width="8" height="20" rx="4" fill="#e6f6ff"/><path d="M-20 -6 C -20 -26 20 -26 20 -6 Z" fill="url(#mush)"/></g>
+<g id="flowers"></g>
+</svg></div>
+<div class="lw" data-k="40"><svg class="layer" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><g id="flies"></g></svg></div>
