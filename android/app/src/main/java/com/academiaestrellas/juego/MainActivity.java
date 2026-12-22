@@ -1,5 +1,6 @@
 package com.academiaestrellas.juego;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.pm.ApplicationInfo;
 import android.graphics.Color;
@@ -118,6 +119,7 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    @SuppressLint("GestureBackNavigation")
     @SuppressWarnings("deprecation")
     public void onBackPressed() { // solo Android 12 y anteriores
         goBack();
