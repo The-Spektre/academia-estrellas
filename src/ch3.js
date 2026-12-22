@@ -1,3 +1,5 @@
+import { obj, icon } from './art.js';
+import { DEL, ARR } from './icons.js';
 /* Chapter 3: Las Montañas del Trueno — harder maths, sound & light, animals, planets */
 export function makeCh3(X) {
   const { S, save, $, sfx, tone, audio, dialog, modal, toast, starsRow, portraits, addStars, setScene, actor, place, setUI, onClean, sparks, center, castWand, hop, transition, W, H, portraitMode, STAR, girlSVG, dragonSVG, olivia, bruma, brisa, COLS, setCast, speak } = X;
@@ -26,10 +28,10 @@ export function makeCh3(X) {
   /* ---------- number pad (typed answers: real effort, no guessing) ---------- */
   function numPad(el, onOk) {
     let v = '';
-    el.innerHTML = `<div class="npv" id="npv">?</div><div class="npk">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, 'OK'].map(k => `<button class="nk ${k === 'OK' ? 'ok' : ''}" data-k="${k}">${k}</button>`).join('')}</div>`;
+    el.innerHTML = `<div class="npv" id="npv">?</div><div class="npk">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 'del', 0, 'OK'].map(k => `<button class="nk ${k === 'OK' ? 'ok' : ''}" data-k="${k}"${k === 'del' ? ' aria-label="Borrar"' : ''}>${k === 'del' ? DEL : k}</button>`).join('')}</div>`;
     const show = () => el.querySelector('#npv').textContent = v || '?';
     el.querySelectorAll('.nk').forEach(b => b.onclick = () => { audio(); const k = b.dataset.k; tone(660, .05, 'triangle', .08);
-      if (k === '⌫') v = v.slice(0, -1); else if (k === 'OK') { if (v) onOk(+v, () => { v = ''; show(); }); return; } else if (v.length < 4) v += k; show(); });
+      if (k === 'del') v = v.slice(0, -1); else if (k === 'OK') { if (v) onOk(+v, () => { v = ''; show(); }); return; } else if (v.length < 4) v += k; show(); });
     const key = e => { if (/^[0-9]$/.test(e.key) && v.length < 4) { v += e.key; show(); } else if (e.key === 'Backspace') { v = v.slice(0, -1); show(); } else if (e.key === 'Enter' && v) onOk(+v, () => { v = ''; show(); }); };
     document.addEventListener('keydown', key); onClean(() => document.removeEventListener('keydown', key));
   }
@@ -70,10 +72,10 @@ export function makeCh3(X) {
       };
       const keys = () => {
         $('#tg').textContent = R().t;
-        $('#rk').innerHTML = `<div class="nums">${R().n.map((n, i) => `<button class="rune num" data-i="${i}">${n}</button>`).join('')}</div><div class="opsr">${[...L.ops].map(o => `<button class="rune op" data-o="${o}">${o}</button>`).join('')}<button class="rune op del" data-o="⌫">⌫</button></div><button class="btn" id="chk">Abrir la puerta</button>`;
+        $('#rk').innerHTML = `<div class="nums">${R().n.map((n, i) => `<button class="rune num" data-i="${i}">${n}</button>`).join('')}</div><div class="opsr">${[...L.ops].map(o => `<button class="rune op" data-o="${o}">${o}</button>`).join('')}<button class="rune op del" data-o="del" aria-label="Borrar">${DEL}</button></div><button class="btn" id="chk">Abrir la puerta</button>`;
         $('#rk').querySelectorAll('.num').forEach(b => b.onclick = () => { audio(); const i = +b.dataset.i; if (used.includes(i)) return; const last = tk[tk.length - 1]; if (typeof last === 'number' || last === ')') { toast('Pon un signo entre dos números'); return; } tk.push(R().n[i]); used.push(i); tone(520 + i * 80, .1, 'triangle', .1); draw(); });
         $('#rk').querySelectorAll('.op').forEach(b => b.onclick = () => { audio(); const o = b.dataset.o; tone(380, .08, 'triangle', .08);
-          if (o === '⌫') { const t = tk.pop(); if (typeof t === 'number') used.pop(); } else tk.push(o); draw(); });
+          if (o === 'del') { const t = tk.pop(); if (typeof t === 'number') used.pop(); } else tk.push(o); draw(); });
         $('#chk').onclick = check;
       };
       const check = () => {
@@ -136,10 +138,10 @@ export function makeCh3(X) {
      3. ANIMALES — food chains and "¿Quién soy?"
      ========================================================= */
   const CHAINS = [
-    { r: [[['🌿', 'Hierba'], ['🐐', 'Íbice'], ['🐆', 'Leopardo de las nieves']], [['🌾', 'Semillas'], ['🐭', 'Ratón'], ['🦉', 'Búho']], [['🍃', 'Hojas'], ['🐛', 'Oruga'], ['🐦', 'Pájaro'], ['🦅', 'Águila']]],
+    { r: [[['hierba', 'Hierba'], ['ibice', 'Íbice'], ['leopardo', 'Leopardo de las nieves']], [['semillas', 'Semillas'], ['raton', 'Ratón'], ['buho', 'Búho']], [['hojas', 'Hojas'], ['oruga', 'Oruga'], ['pajaro', 'Pájaro'], ['aguila', 'Águila']]],
       f: 'En una cadena alimentaria, la energía empieza siempre en el Sol: las plantas la atrapan con sus hojas, y pasa de animal en animal.' },
-    { r: [[['🌱', 'Plantas'], ['🐇', 'Liebre'], ['🦊', 'Zorro'], ['🦅', 'Águila real']], [['🟢', 'Algas'], ['🦐', 'Kril'], ['🐟', 'Pez'], ['🐧', 'Pingüino']], [['🌸', 'Néctar de flores'], ['🦋', 'Mariposa'], ['🐸', 'Rana'], ['🐍', 'Serpiente']]],
-      d: [['🐄', 'Vaca'], ['🐻', 'Oso polar'], ['🐝', 'Abeja']],
+    { r: [[['plantas', 'Plantas'], ['liebre', 'Liebre'], ['zorro', 'Zorro'], ['aguila', 'Águila real']], [['algas', 'Algas'], ['kril', 'Kril'], ['pez', 'Pez'], ['pinguino', 'Pingüino']], [['flores', 'Néctar de flores'], ['mariposa', 'Mariposa'], ['rana', 'Rana'], ['serpiente', 'Serpiente']]],
+      d: [['vaca', 'Vaca'], ['oso', 'Oso polar'], ['abeja', 'Abeja']],
       f: 'Los animales que comen plantas se llaman herbívoros, los que comen otros animales, carnívoros, y los que comen de todo, omnívoros. ¡Las personas somos omnívoras!' }
   ];
   const WHOAMI = [
@@ -160,7 +162,7 @@ export function makeCh3(X) {
       setUI(`<div class="hud-top"><div class="chip">Cadenas ${st.i + 1}/3 · <b id="cr">1</b>/3</div></div><div class="hint top3" id="ch">Toca primero al que no se come a nadie</div>`);
       const doRound = () => {
         const C = L.r[round], cards = shuffle(L.d ? [...C, L.d[round]] : C); let k = 0;
-        play.innerHTML = `<div class="slots">${C.map((_, i) => `<div class="slot" data-i="${i}"></div>${i < C.length - 1 ? '<div class="arr">→</div>' : ''}`).join('')}</div><div class="cards">${cards.map(c => `<button class="acard" data-n="${c[1]}"><span class="em">${c[0]}</span><span>${c[1]}</span></button>`).join('')}</div>`;
+        play.innerHTML = `<div class="slots">${C.map((_, i) => `<div class="slot" data-i="${i}"></div>${i < C.length - 1 ? `<div class="arr">${ARR}</div>` : ''}`).join('')}</div><div class="cards">${cards.map(c => `<button class="acard" data-n="${c[1]}"><span class="em">${icon(c[0])}</span><span>${c[1]}</span></button>`).join('')}</div>`;
         play.querySelectorAll('.acard').forEach(b => b.onclick = () => { audio(); if (b.dataset.n === C[k][1]) { const s = play.querySelector(`.slot[data-i="${k}"]`); s.innerHTML = b.innerHTML; s.classList.add('on'); b.remove(); sfx.star(); const [x, y] = center(s); sparks(x, y, 10); k++;
             if (k === 1) $('#ch').textContent = '¿Quién se come a ese?';
             if (k === C.length) { sfx.win(); $('#ch').textContent = '¡Cadena completa!'; setTimeout(() => { round++; if (round < 3) { $('#cr').textContent = round + 1; $('#ch').textContent = 'Toca primero al que no se come a nadie'; doRound(); } else { const rate = rateBy(miss, 1, 3); finish('a' + st.i, rate); result(portraits.k, '¡Cadenas completas!', rate, miss ? `${miss} ${miss === 1 ? 'fallo' : 'fallos'}` : '¡Sin fallos!', L.f, next, () => transition(run)); } }, 1200); } }
@@ -181,7 +183,7 @@ export function makeCh3(X) {
             else { b.classList.add('bad'); b.disabled = true; wrongHere++; sfx.oops(); if (shown < 3) { shown++; setTimeout(draw, 700); } } }); };
         draw();
       };
-      const end = () => { const rate = score >= 10 ? 3 : score >= 7 ? 2 : 1; finish('a2', rate); result(portraits.k, '¡Eres una experta en animales!', rate, `${score} puntos de 12 (menos pistas = más puntos)`, 'Los murciélagos «ven» con el oído: lanzan sonidos muy agudos y escuchan el eco que rebota en los objetos. Se llama ecolocalización.', next, () => transition(run)); };
+      const end = () => { const rate = score >= 10 ? 3 : score >= 7 ? 2 : 1; finish('a2', rate); result(portraits.k, '¡Cuánto sabes de animales!', rate, `${score} puntos de 12 (menos pistas = más puntos)`, 'Los murciélagos «ven» con el oído: lanzan sonidos muy agudos y escuchan el eco que rebota en los objetos. Se llama ecolocalización.', next, () => transition(run)); };
       doRound();
     };
     if (st.intro) intro(st.intro, run); else run();
@@ -191,7 +193,7 @@ export function makeCh3(X) {
      4. EL OBSERVATORIO — planets
      ========================================================= */
   const PL = [['Mercurio', '#b0a4a0', 12, ''], ['Venus', '#f0c070', 18, ''], ['Tierra', '#4a8ae0', 19, 'land'], ['Marte', '#e0603a', 15, ''], ['Júpiter', '#e0b080', 40, 'bands'], ['Saturno', '#f0d890', 34, 'ring'], ['Urano', '#90e0e8', 26, ''], ['Neptuno', '#4a6ae8', 25, '']];
-  const planetSVG = ([n, c, r, k], big = 1) => { const R = r * big; return `<svg viewBox="${-R - 30} ${-R - 30} ${2 * R + 60} ${2 * R + 60}" class="pl"><defs><radialGradient id="pg${n}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".75"/></radialGradient></defs>${k === 'ring' ? `<ellipse rx="${R * 1.9}" ry="${R * .45}" fill="none" stroke="#fff0c0" stroke-width="${R * .18}" transform="rotate(-16)" opacity=".8"/>` : ''}<circle r="${R}" fill="url(#pg${n})" stroke="#1a1440" stroke-width="2"/>${k === 'bands' ? `<path d="M${-R * .95} ${-R * .3} H ${R * .95} M ${-R} ${R * .1} H ${R} M ${-R * .9} ${R * .45} H ${R * .9}" stroke="#a06a4a" stroke-width="${R * .12}" opacity=".6"/><ellipse cx="${R * .35}" cy="${R * .3}" rx="${R * .2}" ry="${R * .12}" fill="#c0503a"/>` : ''}${k === 'land' ? `<path d="M${-R * .5} ${-R * .5} C 0 ${-R * .7} ${R * .3} ${-R * .2} 0 0 C ${-R * .3} ${R * .2} ${-R * .7} 0 ${-R * .5} ${-R * .5} Z M ${R * .2} ${R * .3} C ${R * .6} ${R * .2} ${R * .7} ${R * .6} ${R * .3} ${R * .7} Z" fill="#5ac06a"/>` : ''}${k === 'ring' ? `<path d="M${-R * 1.9} 0 A ${R * 1.9} ${R * .45} 0 0 0 ${R * 1.9} 0" fill="none" stroke="#fff0c0" stroke-width="${R * .18}" transform="rotate(-16)"/>` : ''}</svg>`; };
+  const planetSVG = p => obj('pl' + PL.indexOf(p), 'pl');
   const PQ = [
     { a: 'Saturno', c: ['Tengo unos anillos enormes hechos de hielo y roca.'] }, { a: 'Marte', c: ['Me llaman el planeta rojo porque mi suelo tiene óxido de hierro.'] },
     { a: 'Júpiter', c: ['Soy el planeta más grande: dentro de mí cabrían más de mil Tierras.'] }, { a: 'Venus', c: ['Soy el planeta más caliente, aunque no soy el más cercano al Sol.'] },

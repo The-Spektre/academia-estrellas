@@ -1,3 +1,5 @@
+import { obj, objIn } from './art.js';
+import { DEL } from './icons.js';
 /* Chapter 4: El Mar de las Auroras — Nube evolves, rescue, underwater chase, aurora dance, giving colours back */
 export function makeCh4(X) {
   const { S, save, $, sfx, tone, audio, dialog, modal, toast, starsRow, portraits, addStars, setScene, actor, place, setUI, onClean, sparks, center, castWand, hop, transition, W, H, portraitMode, STAR, girlSVG, dragonSVG, olivia, bruma, marea, COLS, setCast, speak, DRG, LOOKC, applyLook, esc } = X;
@@ -17,11 +19,13 @@ export function makeCh4(X) {
   const NPOS = [[150, 78], [80, 122], [224, 120], [50, 178], [260, 176], [98, 206], [212, 210]];
   const PCOL = ['#ff9ccf', '#ffb36b', '#ffd86b', '#7fe0b0', '#8fd3ff', '#b48cf0', '#f3a6ff'];
   function brumaPaint(cols = [], mood = 0, nums = null, cls = '') {
-    const mouth = mood >= 2 ? 'M128 176 C 140 194 160 194 172 176' : mood === 1 ? 'M130 182 C 142 186 158 186 170 182' : 'M130 188 C 142 176 158 176 170 188';
-    return `<svg viewBox="0 0 300 240" class="bpaint ${cls}"><g class="bp-all">${PUFFS.map(([x, y, r], i) => `<g class="puff" data-i="${i}"><circle cx="${x}" cy="${y}" r="${r}" fill="${cols[i] || '#a8a8b8'}" stroke="#4a4a68" stroke-width="4"/><circle cx="${x - r * .3}" cy="${y - r * .35}" r="${r * .3}" fill="#fff" opacity="${cols[i] ? .35 : .18}"/>${nums ? `<text x="${NPOS[i][0]}" y="${NPOS[i][1] + 10}" text-anchor="middle">${nums[i]}</text>` : ''}</g>`).join('')}
-      <g class="bp-face"><ellipse cx="128" cy="150" rx="11" ry="${mood >= 2 ? 9 : 13}" fill="#2a2a48"/><ellipse cx="172" cy="150" rx="11" ry="${mood >= 2 ? 9 : 13}" fill="#2a2a48"/><circle cx="132" cy="145" r="4" fill="#fff"/><circle cx="176" cy="145" r="4" fill="#fff"/>
-      ${mood >= 1 ? '<ellipse cx="110" cy="170" rx="11" ry="6" fill="#ff8fc0" opacity=".55"/><ellipse cx="190" cy="170" rx="11" ry="6" fill="#ff8fc0" opacity=".55"/>' : '<path d="M114 132 L 140 140 M 186 132 L 160 140" stroke="#2a2a48" stroke-width="5" stroke-linecap="round"/>'}
-      <path d="${mouth}" stroke="#2a2a48" stroke-width="5" fill="none" stroke-linecap="round"/></g></g></svg>`;
+    const mouth = mood >= 2 ? '<path d="M126 178 C 136 184 164 184 174 178 C 172 200 128 200 126 178 Z" fill="#8a2a4c" stroke="#3a1f5a" stroke-width="4" stroke-linejoin="round"/><ellipse cx="150" cy="191" rx="11" ry="4" fill="#ff8fa8"/>' : `<path d="${mood === 1 ? 'M132 184 C 142 189 158 189 168 184' : 'M132 190 C 142 180 158 180 168 190'}" stroke="#2a2348" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    const eye = (x, d) => `<ellipse cx="${x}" cy="150" rx="17" ry="${mood >= 2 ? 17 : 19}" fill="#fff" stroke="#2a2348" stroke-width="3.5"/><ellipse cx="${x + d}" cy="152" rx="11.500" ry="13.500" fill="url(#bpEye)"/><ellipse cx="${x + d}" cy="153" rx="6" ry="7.500" fill="#150c30"/><circle cx="${x + d + 4}" cy="146" r="4.500" fill="#fff"/><circle cx="${x + d - 4}" cy="159" r="2.200" fill="#fff" opacity=".9"/>`;
+    const brow = mood >= 1 ? 'M108 124 Q 124 114 140 123 M 160 123 Q 176 114 192 124' : 'M106 122 L 142 134 M 194 122 L 158 134';
+    const ball = ([x, y, r], i) => `<g class="puff" data-i="${i}"><circle cx="${x}" cy="${y}" r="${r}" fill="${cols[i] || '#a4a2bc'}" stroke="${cols[i] ? '#5a3a86' : '#4a4668'}" stroke-width="3.5"/><circle cx="${x}" cy="${y}" r="${r - 1.7}" fill="url(#bpSh)"/><path d="M${x - r * .7} ${y - r * .34} A ${r * .78} ${r * .78} 0 0 1 ${x + r * .1} ${y - r * .78}" stroke="#fff" stroke-width="${(r * .13).toFixed(1)}" fill="none" stroke-linecap="round" opacity="${cols[i] ? .75 : .45}"/>${nums ? `<text x="${NPOS[i][0]}" y="${NPOS[i][1] + 10}" text-anchor="middle">${nums[i]}</text>` : ''}</g>`;
+    return `<svg viewBox="0 0 300 240" class="bpaint ${cls}"><defs><radialGradient id="bpSh" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#2a1a78" stop-opacity="0"/><stop offset="1" stop-color="#2a1a78" stop-opacity=".48"/></radialGradient><linearGradient id="bpEye" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2aa0"/><stop offset="1" stop-color="#b48cff"/></linearGradient></defs><g class="bp-all">${PUFFS.map(ball).join('')}
+      <g class="bp-face">${eye(126, 2)}${eye(174, -2)}<path d="${brow}" stroke="#2a2348" stroke-width="6" fill="none" stroke-linecap="round"/>
+      ${mood >= 1 ? '<ellipse cx="102" cy="174" rx="12" ry="6.500" fill="#ff7fb0" opacity=".6"/><ellipse cx="198" cy="174" rx="12" ry="6.500" fill="#ff7fb0" opacity=".6"/>' : ''}${mouth}</g></g></svg>`;
   }
   portraits.c = brumaPaint(PCOL, 2).replace('viewBox="0 0 300 240"', 'viewBox="40 40 220 190" preserveAspectRatio="xMidYMid slice"');
 
@@ -46,11 +50,11 @@ export function makeCh4(X) {
   /* ---------- number pad ---------- */
   function numPad(el, onOk) {
     let v = '';
-    el.innerHTML = `<div class="npv">?</div><div class="npk">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, 'OK'].map(k => `<button class="nk ${k === 'OK' ? 'ok' : ''}" data-k="${k}">${k}</button>`).join('')}</div>`;
+    el.innerHTML = `<div class="npv">?</div><div class="npk">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 'del', 0, 'OK'].map(k => `<button class="nk ${k === 'OK' ? 'ok' : ''}" data-k="${k}"${k === 'del' ? ' aria-label="Borrar"' : ''}>${k === 'del' ? DEL : k}</button>`).join('')}</div>`;
     const show = () => el.querySelector('.npv').textContent = v || '?';
     const clear = () => { v = ''; show(); };
     el.querySelectorAll('.nk').forEach(b => b.onclick = () => { audio(); const k = b.dataset.k; tone(660, .05, 'triangle', .08);
-      if (k === '⌫') v = v.slice(0, -1); else if (k === 'OK') { if (v) onOk(+v, clear); return; } else if (v.length < 4) v += k; show(); });
+      if (k === 'del') v = v.slice(0, -1); else if (k === 'OK') { if (v) onOk(+v, clear); return; } else if (v.length < 4) v += k; show(); });
     const key = e => { if (/^[0-9]$/.test(e.key) && v.length < 4) { v += e.key; show(); } else if (e.key === 'Backspace') { v = v.slice(0, -1); show(); } else if (e.key === 'Enter' && v) onOk(+v, clear); };
     document.addEventListener('keydown', key); onClean(() => document.removeEventListener('keydown', key));
   }
@@ -96,14 +100,14 @@ export function makeCh4(X) {
   }
 
   /* ---------- 1. Los témpanos ---------- */
-  const FLOE = n => `<svg viewBox="0 0 160 90"><ellipse cx="80" cy="70" rx="72" ry="16" fill="#1a3a7a" opacity=".45"/><path d="M14 48 C 10 30 40 18 80 18 C 124 18 152 28 148 48 C 146 62 116 70 80 70 C 40 70 16 62 14 48 Z" fill="#eaf4ff" stroke="#8ab0e0" stroke-width="4"/><path d="M14 48 C 16 62 40 70 80 70 C 116 70 146 62 148 48 C 140 56 116 62 80 62 C 44 62 22 56 14 48 Z" fill="#b8d0f4"/><path d="M40 30 C 60 24 90 24 110 28" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><text x="80" y="52" text-anchor="middle">${n}</text></svg>`;
+  const FLOE = n => `<svg viewBox="0 0 160 90">${objIn('floe')}<text x="80" y="50" text-anchor="middle">${n}</text></svg>`;
   const TPF = ['Las focas descansan sobre el hielo, pero bajo el agua pueden aguantar sin respirar más de 20 minutos.', 'La mayor parte de un iceberg está escondida bajo el agua: ¡solo vemos más o menos una novena parte!', 'El agua del mar se congela a unos 2 grados bajo cero, más frío que el agua de un río, porque tiene sal.'];
   function floeStep(next, st) {
     const lv = st.i;
     const run = () => {
       setScene('sea'); setAur(false);
       const c = { girl: actor(girlSVG(S.av, 'girl'), 'girl'), drg: actor(dragonSVG('drg'), 'drg' + (DRG.evo ? ' evo' : '')) }; setCast(c);
-      const lay = () => { const w = W(), h = H(), p = portraitMode(), gh = p ? Math.min(h * .2, w * .4) : Math.min(h * .34, 300); place(c.girl, p ? w * .14 : w * .12, Math.max(110, h * .13), gh, gh / 2); place(c.drg, p ? w * .32 : w * .22, Math.max(110, h * .13) + gh * .08, gh * .45 * (DRG.evo ? 1.25 : 1)); };
+      const lay = () => { const w = W(), h = H(), p = portraitMode(), sh = h < 500, gb = sh ? 6 : Math.max(110, h * .13), gh = p ? Math.min(h * .2, w * .4) : Math.min(h * (sh ? .26 : .34), 300); place(c.girl, p ? w * .14 : w * .12, gb, gh, gh / 2); place(c.drg, p ? w * .32 : w * .22, gb + gh * .08, gh * .45 * (DRG.evo ? 1.25 : 1)); };
       lay(); addEventListener('resize', lay); onClean(() => removeEventListener('resize', lay));
       const N = 6; let round = 0, miss = 0, wrongR = 0, busy = false, O;
       const play = playArea('floe4');
@@ -140,7 +144,7 @@ export function makeCh4(X) {
       let round = 0, miss = 0, missR = 0;
       const play = playArea('ice4');
       setUI(`<div class="hud-top"><div class="chip">Libera a Marea · <b id="ir">0</b>/6 grietas</div></div>`);
-      play.innerHTML = `<div class="iceb" id="ib"><div class="mwrap">${marea('mar')}</div><svg viewBox="0 0 300 250" class="iceov"><rect x="8" y="8" width="284" height="234" rx="34" fill="rgba(200,236,255,.55)" stroke="#e8f8ff" stroke-width="6"/><path d="M30 40 L 90 30 M 230 220 L 270 200" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>${CRACKS.map((d, i) => `<path class="crack" id="ck${i}" d="${d}"/>`).join('')}</svg></div><div class="irow"><div class="iq glass"><div class="tqo" id="iq"></div><div class="thint" id="ih"></div></div><div class="npad glass" id="np"></div></div>`;
+      play.innerHTML = `<div class="iceb" id="ib"><div class="mwrap">${marea('mar')}</div><svg viewBox="0 0 300 250" class="iceov">${objIn('ice')}${CRACKS.map((d, i) => `<path class="crack" id="ck${i}" d="${d}"/>`).join('')}</svg></div><div class="irow"><div class="iq glass"><div class="tqo" id="iq"></div><div class="thint" id="ih"></div></div><div class="npad glass" id="np"></div></div>`;
       const ask = () => { missR = 0; $('#iq').innerHTML = `<b>${ICEQ[round].t}</b> = ?`; $('#ih').innerHTML = ''; };
       numPad($('#np'), (v, clear) => { const Q = ICEQ[round]; clear();
         if (v === Q.v) { sfx.crack ? sfx.crack() : sfx.star(); document.getElementById('ck' + round).classList.add('on'); const ib = $('#ib'); ib.classList.remove('hit'); void ib.offsetWidth; ib.classList.add('hit'); const [x, y] = center(ib); sparks(x, y, 14, ['#ffffff', '#bfe8ff'], 120); round++; $('#ir').textContent = round;
@@ -159,7 +163,7 @@ export function makeCh4(X) {
     const L = S.look || { evo: false, wing: 0, fin: 0 }; let wing = L.wing || 0, fin = L.fin || 0;
     const d = actor('', 'drg evohero'); const g = actor(girlSVG(S.av, 'girl'), 'girl'); const m = actor(marea('mar'), 'animal mar'); setCast({ drg: d, girl: g, marea: m });
     const render = () => { d.innerHTML = dragonSVG('drg'); };
-    const lay = () => { const w = W(), h = H(), p = portraitMode(), s = p ? Math.min(w * .7, h * .36) : Math.min(h * .5, 440); const sh = h < 500; place(d, sh ? w * .26 : w / 2, p ? h * .46 : sh ? h * .16 : h * .3, sh ? h * .62 : s); place(g, p ? w * .12 : w * .2, Math.max(120, h * .14), p ? h * .26 : h * .4, p ? h * .13 : h * .2); place(m, p ? w * .88 : w * .8, Math.max(120, h * .14), p ? h * .1 : h * .16, p ? h * .14 : h * .22); };
+    const lay = () => { const w = W(), h = H(), p = portraitMode(), s = p ? Math.min(w * .7, h * .36) : Math.min(h * .5, 440); const sh = h < 500; place(d, sh ? w * .26 : w / 2, p ? h * .46 : sh ? h * .16 : h * .3, sh ? h * .62 : s); place(g, p ? w * .12 : sh ? w * .5 : w * .2, Math.max(120, h * .14), p ? h * .26 : h * .4, p ? h * .13 : h * .2); place(m, p ? w * .88 : w * .8, Math.max(120, h * .14), p ? h * .1 : h * .16, p ? h * .14 : h * .22); };
     DRG.evo = false; render(); lay(); addEventListener('resize', lay); onClean(() => removeEventListener('resize', lay));
     setUI(`<div class="hint top3" id="eh">Toca a Nube para darle tu magia</div><div class="evbar"><i id="evb"></i></div>`);
     let taps = 0; const need = 6;
@@ -179,9 +183,9 @@ export function makeCh4(X) {
   }
 
   /* ---------- 4. Persecución submarina ---------- */
-  const PEARL = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#fffaf0" stroke="#c8b8e8" stroke-width="2"/><circle cx="20" cy="20" r="15" fill="url(#none)" opacity="0"/><ellipse cx="14" cy="13" rx="5" ry="4" fill="#fff"/><path d="M8 26 C 14 32 26 32 32 24" stroke="#f0d8ff" stroke-width="3" fill="none" opacity=".8"/></svg>';
-  const SHELL = '<svg viewBox="0 0 100 90"><path d="M50 84 C 20 84 4 64 6 44 C 8 24 26 8 50 8 C 74 8 92 24 94 44 C 96 64 80 84 50 84 Z" fill="#ffc0dc" stroke="#c04a8a" stroke-width="4"/><path d="M50 84 L 50 10 M 50 84 L 22 18 M 50 84 L 78 18 M 50 84 L 8 40 M 50 84 L 92 40" stroke="#e070a8" stroke-width="3"/><circle cx="50" cy="50" r="16" fill="#fffaf0" stroke="#d8c8f0" stroke-width="3"/><circle cx="44" cy="44" r="5" fill="#fff"/></svg>';
-  const SWIRL = '<svg viewBox="0 0 120 120"><g class="sw"><path d="M60 60 m -6 0 a 6 6 0 1 1 12 0 a 14 14 0 1 1 -28 0 a 22 22 0 1 1 44 0 a 30 30 0 1 1 -60 0 a 38 38 0 1 1 76 0" stroke="#7a7a96" stroke-width="9" fill="none" stroke-linecap="round" opacity=".85"/><path d="M60 60 m -6 0 a 6 6 0 1 1 12 0 a 14 14 0 1 1 -28 0 a 22 22 0 1 1 44 0 a 30 30 0 1 1 -60 0 a 38 38 0 1 1 76 0" stroke="#c8c8d8" stroke-width="3" fill="none" stroke-linecap="round"/></g><circle cx="48" cy="54" r="5" fill="#2a2a48"/><circle cx="72" cy="54" r="5" fill="#2a2a48"/><path d="M50 74 C 56 68 64 68 70 74" stroke="#2a2a48" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+  const PEARL = obj('pearl');
+  const SHELL = obj('shell');
+  const SWIRL = `<svg viewBox="0 0 120 120"><g class="sw">${objIn('swirl')}</g></svg>`;
   function swimStep(next) {
     const run = () => {
       setScene('deep'); setCast({});

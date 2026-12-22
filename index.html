@@ -20,7 +20,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
-/* VOICE: mágico, cálido y emocionante; juego de móvil comercial.
+/* VOICE: mágico, cálido y emocionante; juego de móvil comercial para peques de 8 a 12 años.
    IDEA: cada pantalla es una ilustración nocturna o de atardecer por capas que respira y se mueve.
    COLOUR and TYPE: índigo nocturno, lila, celeste, rosa y oro; Fredoka redondeada para títulos, Nunito para texto.
    LAYOUT: escena a pantalla completa; personajes abajo; paneles de cristal; en móvil, en columna. */
@@ -38,6 +38,10 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:700;margin:0}
 .lw{position:absolute;inset:0;will-change:transform;transition:transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .layer{position:absolute;left:-4%;top:-4%;width:108%;height:108%;display:block}
 .paint{pointer-events:auto}
+.im{background:var(--l) 50% 100%/cover no-repeat}
+@media (max-aspect-ratio:1/1){.im{background-image:var(--p)}}
+.layer.flat{left:0;top:0;width:100%;height:100%}
+.academy{background:#3a2590}.lake{background:#2a4290}.valley{background:#c48ad0}.flight{background:#a860c0}.forest{background:#1c3f8c}.mountain{background:#2c2478}.sea{background:#17246a}.deep{background:#2a74c8}
 .floatL{animation:fl 7s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-14px)}}
 .drift{animation:dr 60s linear infinite}@keyframes dr{to{transform:translateX(-420px)}}
 .flag{animation:fg 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}@keyframes fg{50%{transform:skewY(6deg) scaleX(.9)}}
@@ -71,30 +75,32 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:700;margin:0}
 .actor.spot::before{content:"";position:absolute;left:-30%;right:-30%;bottom:-6%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(180,140,240,.55),transparent);z-index:-1}
 .hop{animation:hop .6s cubic-bezier(.3,1.5,.5,1)}@keyframes hop{40%{transform:translateY(-14%)}}
 /* girl */
-.g-body{transform-box:view-box;transform-origin:160px 620px;animation:br 3.6s ease-in-out infinite}@keyframes br{50%{transform:scale(1.006,1.012)}}
-.g-head{transform-box:view-box;transform-origin:160px 230px;animation:hd 7s ease-in-out infinite}@keyframes hd{30%{transform:rotate(-2.2deg)}70%{transform:rotate(1.6deg)}}
-.g-arm{transform-box:view-box;transform-origin:206px 258px;animation:ar 3.6s ease-in-out infinite}@keyframes ar{50%{transform:rotate(-3deg)}}
+.g-body{transform-box:view-box;transform-origin:420px 1125px;animation:br 3.6s ease-in-out infinite}@keyframes br{50%{transform:scale(1.006,1.012)}}
+.g-head{transform-box:view-box;transform-origin:425px 425px;animation:hd 7s ease-in-out infinite}@keyframes hd{30%{transform:rotate(-2.2deg)}70%{transform:rotate(1.6deg)}}
+.g-arm{transform-box:view-box;transform-origin:512px 440px;animation:ar 3.6s ease-in-out infinite}@keyframes ar{50%{transform:rotate(-3deg)}}
 .g-arm.cast{animation:cast .8s cubic-bezier(.3,1.4,.4,1)}@keyframes cast{40%{transform:rotate(-26deg)}}
-.g-cape{transform-box:view-box;transform-origin:160px 240px;animation:cp 4.4s ease-in-out infinite}@keyframes cp{50%{transform:skewX(-1.6deg)}}
-.g-pony{transform-box:view-box;transform-origin:204px 100px;animation:pn 3s ease-in-out infinite}@keyframes pn{50%{transform:rotate(3deg)}}
+.g-cape{transform-box:view-box;transform-origin:425px 420px;animation:cp 4.4s ease-in-out infinite}@keyframes cp{50%{transform:skewX(-1.6deg)}}
+.g-pony{transform-box:view-box;transform-origin:320px 215px;animation:pn 3s ease-in-out infinite}@keyframes pn{50%{transform:rotate(3deg)}}
 .blink{transform-box:fill-box;transform-origin:center;transition:transform .07s}.blink.shut{transform:scaleY(.1)}
 /* dragon */
 .d-all{animation:hv 2.4s ease-in-out infinite}@keyframes hv{50%{transform:translateY(-12px)}}
-.flapL{transform-box:view-box;transform-origin:108px 160px;animation:fL .55s ease-in-out infinite alternate}@keyframes fL{to{transform:rotate(18deg) scaleY(.9)}}
-.flapR{transform-box:view-box;transform-origin:192px 160px;animation:fR .55s ease-in-out infinite alternate}@keyframes fR{to{transform:rotate(-18deg) scaleY(.9)}}
+.flapL{transform-box:view-box;transform-origin:250px 440px;animation:fL .55s ease-in-out infinite alternate}@keyframes fL{to{transform:rotate(18deg) scaleY(.9)}}
+.flapR{transform-box:view-box;transform-origin:410px 440px;animation:fR .55s ease-in-out infinite alternate}@keyframes fR{to{transform:rotate(-18deg) scaleY(.9)}}
 .flying .flapL,.flying .flapR{animation-duration:.28s}
-.d-tail{transform-box:view-box;transform-origin:196px 222px;animation:tl 1.8s ease-in-out infinite}@keyframes tl{50%{transform:rotate(-10deg)}}
-.d-head{transform-box:view-box;transform-origin:150px 150px;animation:dh 5s ease-in-out infinite}@keyframes dh{30%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}}
+.d-tail{transform-box:view-box;transform-origin:420px 620px;animation:tl 1.8s ease-in-out infinite}@keyframes tl{50%{transform:rotate(-10deg)}}
+.d-head{transform-box:view-box;transform-origin:325px 415px;animation:dh 5s ease-in-out infinite}@keyframes dh{30%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}}
 .drg.born{animation:born .9s cubic-bezier(.3,1.6,.5,1)}@keyframes born{from{transform:scale(.2);opacity:0}}
 .drg.dance{animation:dc1 .5s cubic-bezier(.3,1.5,.5,1)}@keyframes dc1{40%{transform:translateY(-12%) rotate(-12deg)}}
 .drg.dance2{animation:dc2 .5s cubic-bezier(.3,1.5,.5,1)}@keyframes dc2{40%{transform:translateY(-12%) rotate(12deg)}}
 /* owl & friends */
 .o-all{animation:hv2 3.2s ease-in-out infinite}@keyframes hv2{50%{transform:translateY(-6px)}}
-.o-wr{transform-box:view-box;transform-origin:236px 230px;animation:ow 2.6s ease-in-out infinite}@keyframes ow{50%{transform:rotate(-8deg)}}
-.f-tail{transform-box:view-box;transform-origin:170px 210px;animation:ft 1.4s ease-in-out infinite}@keyframes ft{50%{transform:rotate(8deg)}}
+.o-wr{transform-box:view-box;transform-origin:425px 420px;animation:ow 2.6s ease-in-out infinite}@keyframes ow{50%{transform:rotate(-8deg)}}
+.f-tail{transform-box:view-box;transform-origin:335px 465px;animation:ft 1.4s ease-in-out infinite}@keyframes ft{50%{transform:rotate(8deg)}}
 .actor.animal>svg{animation:hv2 2.6s ease-in-out infinite}
 .actor.brm>svg{animation:brm 4s ease-in-out infinite}@keyframes brm{50%{transform:translate(-10px,-14px) rotate(-3deg)}}
 .actor.brm{filter:drop-shadow(0 0 30px rgba(60,50,90,.7))}
+.c-head{transform-box:view-box;transform-origin:235px 310px;animation:dh 6s ease-in-out infinite}
+.p-wr{transform-box:view-box;transform-origin:366px 325px;animation:pw 1.6s ease-in-out infinite}.p-wl{transform-box:view-box;transform-origin:118px 300px;animation:pw 3.2s ease-in-out infinite}@keyframes pw{50%{transform:rotate(9deg)}}
 /* egg */
 .actor.egg>svg{transform-origin:50% 90%;animation:wob 2.8s ease-in-out infinite}@keyframes wob{30%{transform:rotate(-3deg)}60%{transform:rotate(3deg)}}
 .actor.egg.shake>svg{animation:shk .45s}@keyframes shk{20%{transform:rotate(-9deg) scale(1.04)}45%{transform:rotate(8deg)}70%{transform:rotate(-4deg)}}
@@ -321,27 +327,28 @@ body.hurt::after{animation:hurt .5s}@keyframes hurt{20%{opacity:1}}
 .spr.mirror{pointer-events:auto;cursor:pointer;z-index:40}
 .spr.mirror>svg{transform:rotate(var(--r));transition:transform .3s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 0 6px rgba(143,211,255,.8))}
 .spr.mirror:active>svg{scale:.9}
-.spr.sun>svg{animation:spin 8s linear infinite;filter:drop-shadow(0 0 14px #ffd86b)}
+.spr.sun>svg{animation:sbob 2.8s ease-in-out infinite;filter:drop-shadow(0 0 14px #ffd86b)}
 .spr.flower>svg{transform:scale(.7);filter:grayscale(.85) brightness(.75);transition:transform .5s cubic-bezier(.3,1.6,.5,1),filter .5s}
 .spr.flower.lit>svg{transform:scale(1);filter:drop-shadow(0 0 14px #ffb0e0)}
 .spr.flower.lit .petals{transform-origin:50px 50px;animation:spin 10s linear infinite}
 .board.solved{animation:balwin .8s}
 /* geography */
 #play.geo{gap:14px}
-.mapwrap{width:min(96vw,980px,calc((100vh - 300px) * 1.92));flex:none}
-.map{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 26px rgba(5,10,40,.5))}
-.cont{cursor:pointer;transition:filter .2s}
-.cont.hov{filter:brightness(1.2) drop-shadow(0 0 10px #fff)}
+.mapwrap{width:min(96vw,980px,calc((100vh - 330px) * 1.92));flex:none;margin-top:34px}
+.map{will-change:transform;display:block;width:100%;height:auto;border-radius:4%/7.6%;box-shadow:0 16px 26px rgba(5,10,40,.5)}
+.cont{cursor:pointer}
+.cont.hov{stroke:#fff;stroke-width:6px}
 .cont.wrong{animation:nope .4s;filter:grayscale(.6)}
-.cname{font:600 19px Fredoka,sans-serif;fill:#1a1f4a;pointer-events:none;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:4px}
+.cname{font:700 23px/1 Fredoka,sans-serif;fill:#241a52;pointer-events:none;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:5px;stroke-linejoin:round}
+.cmpN{font:700 18px Fredoka,sans-serif;fill:#ffe9a8}
 .pin{pointer-events:none;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 .cards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:96vw}
 .acard{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:88px;padding:8px 12px;border-radius:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:600 14px Fredoka,sans-serif;touch-action:none;transition:transform .15s,box-shadow .15s}
-.acard .em{font-size:40px;line-height:1.1}
+.acard .em{font-size:60px;line-height:1.1}
 .acard.sel{box-shadow:0 0 0 3px var(--oro);transform:translateY(-4px)}
 .acard.drag{opacity:.35}
 .acard.nope{animation:nope .4s}
-.dragghost{position:fixed;z-index:30;font-size:56px;transform:translate(-50%,-60%);pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.dragghost{will-change:left,top,transform;position:fixed;z-index:30;font-size:56px;transform:translate(-50%,-60%);pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
 /* potions */
 #play.potion{gap:10px}
 .order{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -357,6 +364,15 @@ body.hurt::after{animation:hurt .5s}@keyframes hurt{20%{opacity:1}}
 .bottles,.lamps{display:flex;gap:clamp(8px,3vw,22px);justify-content:center}
 .bottle,.lamp{display:flex;flex-direction:column;align-items:center;gap:2px;font:600 15px Fredoka,sans-serif}
 .bottle svg{width:clamp(54px,14vw,72px);height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.bottle{touch-action:none;cursor:grab}.bottle.drag{opacity:.35}
+.dragghost.flask svg{width:68px;height:auto;display:block;transition:transform .2s}.dragghost.flask.tip svg{transform:rotate(-38deg)}
+.cwrap{position:relative;transition:transform .2s}#emp{position:absolute;left:95%;bottom:12%;padding:8px 14px;font-size:14px}.cwrap.over{transform:scale(1.05)}
+.shelf{display:flex;flex-direction:column;align-items:center;gap:8px}
+.gotw{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:92px}.gotw small{font:600 13px Fredoka,sans-serif;opacity:.9;text-shadow:0 1px 3px #1a1040,0 0 8px #1a1040}
+.gotw:has(.got:empty){visibility:hidden}
+.got{gap:clamp(6px,2.4vw,18px)}.got .bottle{font-size:13px}.got .bottle svg{width:clamp(42px,11vw,54px)}
+.bottle.fresh{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@media (max-height:500px){.gotw{min-height:80px}#emp{left:50%;bottom:auto;top:104%;transform:translateX(-50%)}.shelf .bottle svg{width:46px}.got .bottle svg{width:38px}}
 .bottle.pour svg{animation:pour .5s}@keyframes pour{40%{transform:translateY(-14px) rotate(-24deg)}}
 .stage{position:relative;width:min(70vw,300px,34vh);aspect-ratio:1;border-radius:50%;background:#070812;isolation:isolate;box-shadow:0 0 0 6px rgba(255,255,255,.15),inset 0 0 40px #000}
 .lspot{position:absolute;width:58%;height:58%;border-radius:50%;mix-blend-mode:screen;opacity:0;transition:opacity .35s,transform .35s;transform:scale(.8)}
@@ -382,8 +398,8 @@ body.fog::before{animation:fog 1s}@keyframes fog{25%{opacity:1}}
 @media (max-aspect-ratio:4/5){
   #play.mg{padding-top:calc(max(12px,var(--sat)) + 110px)}
   .readout{font-size:16px}
-  .acard{min-width:74px;padding:6px 8px;font-size:12px}.acard .em{font-size:32px}
-  .cname{font-size:24px}
+  .acard{min-width:74px;padding:6px 8px;font-size:12px}.acard .em{font-size:52px}
+  .cname{font-size:33px;stroke-width:6px}
   .quiz .q{font-size:20px}
 }
 @media (max-height:500px){
@@ -391,8 +407,8 @@ body.fog::before{animation:fog 1s}@keyframes fog{25%{opacity:1}}
   .balwrap{width:min(60vw,calc((100vh - 110px) * 1.54))}
   .tray{flex-direction:column;max-height:calc(100vh - 110px);flex-wrap:wrap}
   .stone{width:52px;height:52px}
-  .mapwrap{width:min(70vw,calc((100vh - 100px) * 1.92))}
-  .cards{max-width:26vw}.acard{min-width:0;padding:4px 6px}.acard .em{font-size:28px}
+  .mapwrap{width:min(70vw,calc((100vh - 146px) * 1.92));margin-top:44px}
+  .cards{max-width:26vw}.acard{min-width:0;padding:4px 6px}.acard .em{font-size:44px}
   .quiz{padding:8px 12px}.quiz .q{font-size:18px;margin-bottom:6px}.opts .qopt{min-height:40px;font-size:16px}
 }
 /* ================= chapter 3 ================= */
@@ -400,8 +416,8 @@ body.fog::before{animation:fog 1s}@keyframes fog{25%{opacity:1}}
 .mountain.storm .b1{animation:bolt3 7s infinite 1.2s}.mountain.storm .b2{animation:bolt3 9s infinite 4s}
 @keyframes bolt3{0%,88%{opacity:0}93%{opacity:.6}100%{opacity:0}}
 .flashsky{position:absolute;inset:0;background:#e8e0ff;opacity:0;pointer-events:none;mix-blend-mode:overlay}
-.mountain.storm .flashsky{animation:bolt3 7s infinite 1.2s}
-.stormcl{animation:dr2 30s ease-in-out infinite alternate}@keyframes dr2{to{transform:translateX(-40px)}}
+.mountain.storm .flashsky{animation:glow3 7s infinite 1.2s}
+.stormcl{position:absolute;inset:0;pointer-events:none}.stormcl img{position:absolute}.stormcl{animation:dr2 30s ease-in-out infinite alternate}@keyframes dr2{to{transform:translateX(-40px)}}
 
 .actor.animal.brs{filter:drop-shadow(0 8px 10px rgba(10,20,50,.35))}
 .mountain.strike .bolt{animation:strike3 .9s!important}
@@ -437,7 +453,7 @@ body.fog::before{animation:fog 1s}@keyframes fog{25%{opacity:1}}
 /* animals */
 .slots{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;max-width:96vw}
 .slot{width:clamp(70px,19vw,104px);height:clamp(84px,22vw,118px);border-radius:20px;border:3px dashed rgba(255,255,255,.4);background:rgba(10,20,50,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 13px Fredoka,sans-serif;text-align:center;padding:4px}
-.slot .em{font-size:clamp(32px,8vw,44px);line-height:1.1}
+.slot .em{font-size:clamp(46px,13vw,70px);line-height:1.1}
 .slot.on{border:3px solid #7fe0b0;background:rgba(40,120,100,.45);box-shadow:0 0 18px rgba(127,224,176,.5);animation:pop .4s}
 .arr{font:700 26px Fredoka,sans-serif;color:var(--oro)}
 .clues{width:min(92vw,620px);padding:16px 20px;text-align:left}
@@ -490,7 +506,7 @@ body.fog::before{animation:fog 1s}@keyframes fog{25%{opacity:1}}
   .door{padding:8px 12px;width:min(52vw,460px)}.tgt b{font-size:34px;margin:0 0 4px}.expr{min-height:40px}.expr .tn,.expr .to{font-size:20px}
   .rune{width:46px;height:46px;font-size:22px}.rune.op{width:42px;height:42px}
   .tbox{padding:10px}.tclock{min-height:50px}.tclock b{font-size:44px}.tmsg{font-size:17px;margin:4px 0 8px}
-  .slot{width:64px;height:76px}.slot .em{font-size:28px}
+  .slot{width:64px;height:76px}.slot .em{font-size:46px}
   .orbit{width:96vw;justify-content:center}.oslot{width:9vw}.sun{height:60px;width:30px}.ptray{max-width:none}.pbtn{width:64px;font-size:11px}
   .ptray.big .pbtn{width:100px}
   .prob{width:52vw;font-size:16px}.npad{width:240px;padding:8px}.nk{height:38px;font-size:19px}.npv{font-size:28px;padding:0 0 6px}
@@ -637,6 +653,21 @@ body.fog::before{animation:fog 1s}@keyframes fog{25%{opacity:1}}
 .fact{position:relative;padding-right:44px}.rep.fr{position:absolute;right:8px;top:8px;margin:0}
 #vox.off{opacity:.55}#vox:not(.off) .x{display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+.ani{width:1.35em;height:1.35em;display:inline-block;vertical-align:middle;overflow:visible}
+.acard .em,.slot .em{display:block}
+.keyi{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.18em}
+.arr svg{display:block}
+.amch h3 em .mstar svg{width:1.1em;height:1.1em;vertical-align:-.18em}
+@media (max-aspect-ratio:4/5){#play.floe4{padding-bottom:26vh}}
+@media (min-aspect-ratio:3/5) and (max-aspect-ratio:1/1){.academy .im,.mountain .im{background-position:50% 76%}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){.logo h1{font-size:34px}.logo .k{font-size:13px}}
+.bottle,.lamp,.potn,#ord{text-shadow:0 1px 3px #1a1040,0 0 8px #1a1040}
+.logo .k{text-shadow:0 1px 4px #1a1040,0 0 10px #1a1040}
+#skipb{padding:7px 14px;font-size:14px;margin-right:auto}#top.test #chap{display:none}
+.slot,.oslot{background-color:rgba(24,14,62,.42)}
+.arr svg{width:16px;height:16px}
+.m-tail{transform-box:view-box;transform-origin:480px 250px;animation:mt 1.8s ease-in-out infinite}@keyframes mt{50%{transform:rotate(9deg)}}
+.m-flip{transform-box:view-box;transform-origin:300px 335px;animation:mf 2.2s ease-in-out infinite}@keyframes mf{50%{transform:rotate(-12deg)}}
 </style>
 </head>
 <body>
@@ -646,7 +677,7 @@ body.fog::before{animation:fog 1s}@keyframes fog{25%{opacity:1}}
 <div id="dlg"></div>
 <div id="top" hidden>
   <div id="chap"></div>
-  <div class="chip score"><svg viewBox="0 0 100 100" class="starI"><path d="M50 6 l13 28 30 3 -23 20 7 30 -27 -16 -27 16 7 -30 -23 -20 30 -3z" fill="#ffd25a" stroke="#fff6c8" stroke-width="5" stroke-linejoin="round"/></svg><b id="sc">0</b></div>
+  <div class="chip score"><svg viewBox="0 0 100 100" class="starI" id="topstar"></svg><b id="sc">0</b></div>
   <button class="ibtn" id="mapb" aria-label="Mapa de aventuras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z" fill="currentColor" fill-opacity=".25"/><path d="M9 3v15M15 6v15"/></svg></button>
   <button class="ibtn" id="vox" aria-label="Voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="x" d="M4 4l16 16"/></svg></button>
   <button class="ibtn" id="snd" aria-label="Música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>

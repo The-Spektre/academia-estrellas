@@ -1,5 +1,6 @@
-import { girlSVG, dragonSVG, olivia, bunny, fox, penguin, bruma, brisa, marea, DRG, LOOKC, ACC, egg, ANIMAL, portrait, STAR, AV, defaultAv } from './art.js';
-import { academyBg, lakeBg, valleyBg, flightBg, forestBg, mountainBg, seaBg, deepBg, VALLEY_REGIONS } from './bg.js';
+import { girlSVG, dragonSVG, olivia, bunny, fox, penguin, bruma, brisa, marea, DRG, LOOKC, ACC, egg, ANIMAL, portrait, STAR, AV, defaultAv, pedestal, obj, objIn, prepGirl } from './art.js';
+import { academyBg, lakeBg, valleyBg, flightBg, forestBg, mountainBg, seaBg, deepBg, VALLEY_REGIONS, preload } from './bg.js';
+/* global __TEST__ */
 import { makeCh2 } from './ch2.js';
 import { makeCh3 } from './ch3.js';
 import { makeCh4 } from './ch4.js';
@@ -37,7 +38,7 @@ function blinkLoop() {
 }
 function castWand(girlEl) {
   const a = girlEl.querySelector('.g-arm'); if (!a) return; a.classList.remove('cast'); void a.getBoundingClientRect(); a.classList.add('cast');
-  setTimeout(() => { const r = girlEl.getBoundingClientRect(); sparks(r.left + r.width * .86, r.top + r.height * .5, 18); [1047, 1319, 1568].forEach((f, i) => tone(f, .5, 'sine', .06, i * .06)); }, 250);
+  setTimeout(() => { const r = girlEl.getBoundingClientRect(); const k = r.height / 1160; sparks(r.left + r.width / 2 + 372 * k, r.top + 118 * k, 18); [1047, 1319, 1568].forEach((f, i) => tone(f, .5, 'sine', .06, i * .06)); }, 250);
 }
 function hop(el) { el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); }
 
@@ -66,18 +67,19 @@ function frameValley() {
   const paint = scene.querySelector('svg.paint'); VF.px = null; VF.band = null;
   const f = () => {
     const r = paint.getBoundingClientRect(); if (!r.width) return;
-    if (VF.band) { const [t, b] = VF.band(); let sc = Math.min((b + 10 - t) / 670, r.width / 750); if (r.width / sc > 1350) sc = Math.min(sc, r.width / 1600); VF.scale = sc; const vis = r.width / sc; VF.max = Math.max(0, 1600 - vis);
+    if (VF.band) { const [t, b] = VF.band(); let sc = Math.min((b + 10 - t) / 670, r.width / 750); if (r.width / sc > 1350) sc = Math.max(r.width / 1600, r.height / 900); /* the drawing ends at 1600x900: never show past its edge */ VF.scale = sc; const vis = r.width / sc; VF.max = Math.max(0, 1600 - vis);
       if (VF.px == null) VF.px = VF.max ? VF.max / 2 : (1600 - vis) / 2; if (VF.max) VF.px = Math.max(0, Math.min(VF.max, VF.px));
-      const y0 = 900 - (b + 10 - r.top) / sc;
+      const y0 = r.width / sc > 1350 ? 900 - r.height / sc : 900 - (b + 10 - r.top) / sc;
       paint.setAttribute('preserveAspectRatio', 'xMinYMin meet'); paint.setAttribute('viewBox', `${VF.px.toFixed(1)} ${y0.toFixed(1)} ${vis.toFixed(1)} ${(r.height / sc).toFixed(1)}`); return; }
     const VH = Math.min(1500, Math.max(900, 1600 * r.height / r.width)); VF.scale = r.height / VH; const vis = r.width / VF.scale;
     VF.max = Math.max(0, 1600 - vis); if (VF.px == null) VF.px = VF.max / 2; VF.px = Math.max(0, Math.min(VF.max, VF.px));
-    paint.setAttribute('preserveAspectRatio', 'xMinYMax slice'); paint.setAttribute('viewBox', `${VF.px.toFixed(1)} ${900 - VH} 1600 ${VH}`);
+    paint.setAttribute('preserveAspectRatio', 'xMinYMax slice'); paint.setAttribute('viewBox', `${VF.px.toFixed(1)} ${900 - VH + (portraitMode() ? 120 : 0)} 1600 ${VH}`);
   };
   VF.set = px => { VF.px = px; f(); };
   f(); addEventListener('resize', f); onClean(() => removeEventListener('resize', f));
 }
 /* ---------- top bar ---------- */
+$('#topstar').outerHTML = STAR;
 function topBar(show, title) { const t = $('#top'); t.hidden = !show; if (title) $('#chap').textContent = title; S.stars = totalStars(); $('#sc').textContent = S.stars; }
 $('#vox').classList.toggle('off', !voiceOn());
 $('#vox').onclick = () => { audio(); if (!voiceAvail()) { toast('La voz no funciona en este navegador. Prueba en Chrome o Edge.', 2600); return; } const on = toggleVoice(); $('#vox').classList.toggle('off', !on); toast(on ? 'Voz activada' : 'Voz desactivada', 1000); if (on) speak('¡Hola! Yo te leeré las historias.'); };
@@ -90,15 +92,16 @@ function layoutAcademy(opts = {}) {
   const lay = () => {
     const w = W(), h = H(), p = portraitMode(), g = Math.max(150, h * .2);
     const gh = (p ? Math.min(h * .42, w * .9) : Math.min(h * .56, 620)) * (opts.title && !p ? .82 : 1);
-    if (cast.girl) place(cast.girl, p ? w * .24 : w * .3, g, gh, gh / 2);
+    const sx = opts.title && h < 500 ? w * .13 : 0; /* short screens: step aside from the title */
+    if (cast.girl) place(cast.girl, p ? w * .24 : w * .3 + sx, g, gh, gh / 2);
     if (cast.olivia) { const oh = gh * .62; place(cast.olivia, p ? w * .78 : w * .7, g, oh, oh * .75); }
     if (cast.egg) { const eh = gh * .34; place(cast.egg, p ? w * .55 : w * .5, g + gh * .06, eh, eh * .83); }
-    if (cast.ped) { const ph = gh * .16; place(cast.ped, p ? w * .55 : w * .5, g - ph * .45, ph, ph * 2.4); }
-    if (cast.drg) { const dh = gh * .42; place(cast.drg, p ? w * .55 : w * .5, g + gh * .1, dh); }
+    if (cast.ped) { const ph = gh * .16; place(cast.ped, p ? w * .55 : w * .5 + sx * .4, g - ph * .45, ph, ph * 2.4); }
+    if (cast.drg) { const dh = gh * .42; place(cast.drg, p ? w * .55 : w * .5 + sx * .4, g + gh * .1, dh); }
   };
   lay(); addEventListener('resize', lay); onClean(() => removeEventListener('resize', lay));
 }
-const PED = '<svg viewBox="0 0 240 100"><defs><linearGradient id="pdG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6dcff"/><stop offset="1" stop-color="#9a7ae0"/></linearGradient><radialGradient id="pdGl"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".7"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="40" rx="120" ry="34" fill="url(#pdGl)"/><path d="M40 40 L 60 92 L 180 92 L 200 40 Z" fill="url(#pdG)" stroke="#3a1f7a" stroke-width="3" stroke-linejoin="round"/><ellipse cx="120" cy="40" rx="80" ry="18" fill="#f3edff" stroke="#3a1f7a" stroke-width="3"/><ellipse cx="120" cy="40" rx="60" ry="11" fill="none" stroke="#8fd3ff" stroke-width="4" class="pulse"/></svg>';
+const PED = pedestal();
 function academyCast({ girl = true, owl = true, eggOn = false, dragon = false, title = false } = {}) {
   cast = {};
   if (owl) cast.olivia = actor(olivia('olv'), 'olv');
@@ -164,7 +167,7 @@ const TITLES = ['El huevo de estrellas', 'El huevo de estrellas', 'El huevo de e
 function go() {
   save(); const st = STEPS[S.step]; if (!st) return;
   setUI(''); $('#dlg').innerHTML = ''; topBar(true, 'Capítulo ' + chapOf(S.step) + ' · ' + TITLES[S.step]); duckMusic(1);
-  const next = () => { S.step++; transition(go); };
+  const at = S.step, next = () => { if (S.step !== at) return; S.step++; transition(go); };
   checkUnlocks();
   if (st.t === 'dlg') {
     setScene(st.sc);
@@ -208,7 +211,7 @@ function levels() {
     // chapter-1 puzzles start after egg/name; chapter 2 pot keys clash with paint 'p' -> prefix
     let key = KEYOF[st.t](st.i); if (st.t === 'pot') key = 'p' + st.i;
     out.push({ i, start, ch: chapOf(i), name: LV[st.t](st.i), key, stars: S.best[key] || 0 }); });
-  out.forEach((l, k) => { l.open = l.start <= (S.max || 0) || k === 0 || out[k - 1].stars > 0; });
+  out.forEach((l, k) => { l.open = __TEST__ || l.start <= (S.max || 0) || k === 0 || out[k - 1].stars > 0; });
   const nx = out.find(l => l.open && !l.stars); if (nx) nx.next = true;
   return out;
 }
@@ -217,7 +220,7 @@ function mapScreen() {
   const L = levels();
   const st = n => '<span class="amst">' + [0, 1, 2].map(k => `<svg viewBox="0 0 24 24" class="${k < n ? 'on' : ''}"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17l-6 3.3 1.3-6.7-5-4.6 6.8-.8z"/></svg>`).join('') + '</span>';
   const chs = [1, 2, 3, 4].map(c => { const ls = L.filter(l => l.ch === c), got = ls.reduce((a, l) => a + l.stars, 0);
-    return `<section class="amch"><h3><span>Capítulo ${c}</span>${CHN[c]}<em>${got}/${ls.length * 3} ★</em></h3><div class="amls">${ls.map(l => `<button class="amlv ${l.open ? '' : 'lock'} ${l.next ? 'next' : ''} ${l.stars ? 'done' : ''}" data-s="${l.start}" ${l.open ? '' : 'disabled'}><b>${l.open ? esc(l.name) : '???'}</b>${l.open ? st(l.stars) : '<span class="amlk">' + LOCK + '</span>'}${l.next ? '<i>¡Siguiente!</i>' : ''}</button>`).join('')}</div></section>`; }).join('');
+    return `<section class="amch"><h3><span>Capítulo ${c}</span>${CHN[c]}<em>${got}/${ls.length * 3} <span class="mstar">${STAR}</span></em></h3><div class="amls">${ls.map(l => `<button class="amlv ${l.open ? '' : 'lock'} ${l.next ? 'next' : ''} ${l.stars ? 'done' : ''}" data-s="${l.start}" ${l.open ? '' : 'disabled'}><b>${l.open ? esc(l.name) : '???'}</b>${l.open ? st(l.stars) : '<span class="amlk">' + LOCK + '</span>'}${l.next ? '<i>¡Siguiente!</i>' : ''}</button>`).join('')}</div></section>`; }).join('');
   setUI(`<div class="amap glass pop"><div class="amhd"><h2>Mapa de aventuras</h2><button class="btn ghost sm" id="amback">Volver</button></div><p class="amsub">Elige un nivel. Tus estrellas se guardan solas, ¡y si repites un nivel se queda tu mejor puntuación!</p><div class="amsc">${chs}</div><div class="amft"><span class="amcl">${cloudOn() ? 'Tu progreso se guarda en tu cuenta de Claude' : 'Tu progreso se guarda en este dispositivo'}</span><span class="amcb"><button class="btn ghost sm" id="amexp">Copiar código de guardado</button><button class="btn ghost sm" id="amimp">Cargar código</button></span></div></div>`);
   $('#amback').onclick = () => { sfx.tap(); transition(titleScreen); };
   $('#amexp').onclick = () => { sfx.tap(); const c = exportCode(); try { navigator.clipboard && navigator.clipboard.writeText(c).catch(() => { }); } catch (e) { }
@@ -245,14 +248,14 @@ function creator() {
     <div class="opt"><span>Piel</span><div class="sws">${sw('skin')}</div></div>
     <div class="opt"><span>Ojos</span><div class="sws">${sw('eyes')}</div></div>
     <div class="opt"><span>Túnica</span><div class="sws">${sw('robe')}</div></div>
-    <div class="row"><button class="btn ghost sm" id="rnd">Sorpréndeme</button><button class="btn" id="ok">¡Lista!</button></div></div>`);
+    <div class="row"><button class="btn ghost sm" id="rnd">Sorpréndeme</button><button class="btn" id="ok">¡Empezar!</button></div></div>`);
   lay();
   const refresh = () => { render(); $('#stN').textContent = AV.styles[S.av.style]; document.querySelectorAll('.sw').forEach(b => b.classList.toggle('sel', S.av[b.dataset.k] === +b.dataset.i)); const [x, y] = center(stage); sparks(x, y - 40, 10); };
   document.querySelectorAll('.sw').forEach(b => b.onclick = () => { audio(); S.av[b.dataset.k] = +b.dataset.i; sfx.paint(); refresh(); });
   $('#stL').onclick = () => { S.av.style = (S.av.style + 2) % 3; sfx.tap(); refresh(); };
   $('#stR').onclick = () => { S.av.style = (S.av.style + 1) % 3; sfx.tap(); refresh(); };
   $('#rnd').onclick = () => { const r = n => Math.floor(Math.random() * n); S.av = { hair: r(AV.hair.length), skin: r(AV.skin.length), eyes: r(AV.eyes.length), robe: r(AV.robe.length), style: r(3) }; sfx.win(); refresh(); };
-  $('#ok').onclick = () => { S.n = $('#nm').value.trim() || 'Luna'; sfx.win(); refreshPortraits(); save(); castWand(stage); setTimeout(() => transition(go), 500); };
+  $('#ok').onclick = () => { S.n = $('#nm').value.trim() || 'Luna'; sfx.win(); prepGirl(S.av).then(refreshPortraits); refreshPortraits(); save(); castWand(stage); setTimeout(() => transition(go), 500); };
   stage.onclick = () => castWand(stage);
 }
 
@@ -294,8 +297,8 @@ const LEVELS = [
   { m: ["......", ".....*", ".*.#S#", ".*....", "*.#...", "..#..#"], opt: 7, a: 'fox', name: 'Canela' },
   { m: ["*......", "*.S.o.*", ".#....#", "#....#.", ".#*o.*.", ".#...o.", "....#.."], opt: 10, a: 'peng', name: 'Copito' }
 ];
-const ROCK = '<svg viewBox="0 0 100 100"><path d="M14 86 C 6 64 14 40 32 30 C 46 18 66 18 78 30 C 92 42 96 66 88 86 Z" fill="#7a6ab8" stroke="#2e1f66" stroke-width="4" stroke-linejoin="round"/><path d="M30 40 C 40 28 60 26 72 34 C 78 38 76 44 70 42 C 58 36 42 38 34 46 C 28 48 26 44 30 40 Z" fill="#fff"/><path d="M22 76 C 30 70 40 70 46 76 M 60 64 C 68 60 76 62 80 68" stroke="#5a4a98" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M20 70 C 18 58 22 50 28 46" stroke="#a898e0" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
-const SNOW = '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="74" rx="46" ry="20" fill="#f4f8ff" stroke="#8aa0d8" stroke-width="3.4"/><ellipse cx="34" cy="64" rx="22" ry="14" fill="#fff" stroke="#8aa0d8" stroke-width="3"/><ellipse cx="62" cy="60" rx="24" ry="16" fill="#fff" stroke="#8aa0d8" stroke-width="3"/><path d="M48 56 C 54 50 64 50 70 54" stroke="#fff" stroke-width="4" fill="none"/><circle cx="40" cy="60" r="3" fill="#cfe2ff"/></svg>';
+const ROCK = obj('rock');
+const SNOW = obj('snow');
 function slideStep(next, st) {
   const li = st.i, L = LEVELS[li], N = L.m.length;
   const start = () => {
@@ -358,8 +361,8 @@ function slideStep(next, st) {
 const arrow = r => `<svg viewBox="0 0 24 24" style="rotate:${r}deg"><path d="M12 4l7 8h-4.5v8h-5v-8H5z" fill="currentColor"/></svg>`;
 
 /* ---------- flight ---------- */
-const STORM = '<svg viewBox="0 0 320 240"><defs><radialGradient id="stG" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#8a86a8"/><stop offset=".6" stop-color="#5a5678"/><stop offset="1" stop-color="#3a3658"/></radialGradient></defs><path d="M70 190 C 30 194 14 156 40 136 C 24 100 58 72 92 86 C 100 48 150 34 178 62 C 206 36 262 50 262 96 C 296 98 310 140 286 160 C 304 186 280 214 248 204 C 230 226 190 226 170 208 C 146 228 100 226 90 204 C 82 200 76 194 70 190 Z" fill="url(#stG)" stroke="#2a2648" stroke-width="5" stroke-linejoin="round"/><path class="bolt" d="M170 190 L 146 236 L 168 232 L 152 280 L 200 220 L 176 224 L 194 190 Z" fill="#ffe86a" stroke="#fff6c8" stroke-width="3" stroke-linejoin="round"/><path d="M120 120 L 140 128 M 200 120 L 180 128" stroke="#22203a" stroke-width="7" stroke-linecap="round"/><ellipse cx="140" cy="146" rx="8" ry="10" fill="#22203a"/><ellipse cx="180" cy="146" rx="8" ry="10" fill="#22203a"/></svg>';
-const RING = '<svg viewBox="0 0 100 240"><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d99a2b"/><stop offset=".5" stop-color="#fff1b0"/><stop offset="1" stop-color="#d99a2b"/></linearGradient></defs><ellipse cx="50" cy="120" rx="40" ry="110" fill="none" stroke="#ffd86b" stroke-opacity=".35" stroke-width="22"/><ellipse cx="50" cy="120" rx="40" ry="110" fill="none" stroke="url(#rgG)" stroke-width="10"/></svg>';
+const STORM = `<svg viewBox="0 0 320 240"><path class="bolt" d="M170 176 L 140 232 L 164 226 L 142 282 L 202 212 L 176 216 L 198 176 Z" fill="#ffe86a" stroke="#a86a10" stroke-width="4" stroke-linejoin="round"/>${objIn('storm')}</svg>`;
+const RING = obj('ring');
 function flightIdle() { cast = {}; const d = actor(dragonSVG('drg flying'), 'drg flyer'); cast.drg = d; const lay = () => { const h = H(), w = W(); const s = Math.min(h * .26, w * .4); d.style.left = (w * .5 - s / 2) + 'px'; d.style.top = (h * .3) + 'px'; d.style.width = d.style.height = s + 'px'; }; lay(); addEventListener('resize', lay); onClean(() => removeEventListener('resize', lay)); }
 function flightStep(next) {
   const run = () => {
@@ -450,7 +453,7 @@ function valleyCast({ colored = false, bruma: br = false, crystals = false } = {
   if (cast.an) { const iv = setInterval(() => { const a = cast.an[Math.floor(Math.random() * 3)]; a && hop(a); }, 1300); onClean(() => clearInterval(iv)); }
 }
 const CRYS = [['#b48cf0', '#e6d6ff', 523.3], ['#8fd3ff', '#e0f6ff', 659.3], ['#ff9ccf', '#ffe0f0', 784], ['#7fe0b0', '#e0fff0', 1046.5]];
-const crystalSVG = ([c, l], i) => `<svg viewBox="0 0 100 170"><defs><linearGradient id="cg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".8"/></linearGradient></defs><ellipse cx="50" cy="160" rx="40" ry="8" fill="#000" opacity=".2"/><path d="M50 6 L 86 56 L 70 150 L 30 150 L 14 56 Z" fill="url(#cg${i})" stroke="#3a1f7a" stroke-width="4" stroke-linejoin="round"/><path d="M50 6 L 50 150 M 14 56 L 86 56" stroke="#fff" stroke-width="2.5" opacity=".55"/><path d="M50 6 L 30 56 L 50 150" fill="#fff" opacity=".25"/></svg>`;
+const crystalSVG = (c, i) => obj('cry' + i);
 function musicStep(next) {
   setScene('valley'); valleyCast({ crystals: true }); duckMusic(.12);
   const LEN = [3, 4, 5, 6], SPD = [660, 580, 500, 430]; let round = 0, seq = [], inp = 0, busy = true, misses = 0;
@@ -547,7 +550,7 @@ function wardrobe() {
   const render = () => { DRG.acc = S.acc || {}; d.innerHTML = dragonSVG('drg'); };
   render(); lay(); addEventListener('resize', lay); onClean(() => removeEventListener('resize', lay)); d.onclick = () => hop(d);
   const draw = () => { const t = totalStars(), A = S.acc || {};
-    setUI(`<div class="wd glass pop"><div class="amhd"><h2>Vestidor de ${esc(S.d)}</h2><button class="btn ghost sm" id="wdback">Volver</button></div><p class="amsub">Tienes <b>${t}</b> estrellas. Consigue más para desbloquear accesorios.</p><div class="wdl">${ACC.map(a => { const open = t >= a.need, on = A[a.slot] === a.id;
+    setUI(`<div class="wd glass pop"><div class="amhd"><h2>Vestidor de ${esc(S.d)}</h2><button class="btn ghost sm" id="wdback">Volver</button></div><p class="amsub">Tienes <b>${t}</b> estrellas. Consigue más para desbloquear accesorios.</p><div class="wdl">${ACC.map(a => { const open = __TEST__ || t >= a.need, on = A[a.slot] === a.id;
       return `<button class="wdi ${open ? '' : 'lock'} ${on ? 'on' : ''}" data-id="${a.id}" ${open ? '' : 'disabled'}><span class="wdp">${accIcon(a)}</span><b>${a.n}</b><small>${open ? (on ? 'Puesto' : SLOTN[a.slot]) : LOCK + ' ' + a.need + ' estrellas'}</small></button>`; }).join('')}</div></div>`);
     $('#wdback').onclick = () => { sfx.tap(); transition(titleScreen); };
     document.querySelectorAll('.wdi:not(.lock)').forEach(b => b.onclick = () => { audio(); const a = ACC.find(x => x.id === b.dataset.id); const acc = { ...(S.acc || {}) }; if (acc[a.slot] === a.id) delete acc[a.slot]; else acc[a.slot] = a.id; S.acc = acc; save(); sfx.star(); render(); hop(d); refreshPortraits(); const [x, y] = center(d); sparks(x, y, 16); draw(); });
@@ -556,11 +559,21 @@ function wardrobe() {
 }
 function accIcon(a) { return `<svg viewBox="${a.vb}">${a.svg}</svg>`; }
 $('#mapb').onclick = () => { sfx.tap(); transition(mapScreen); };
+/* ---------- review copy only: every level open and a skip button; __TEST__ is false in the published build ---------- */
+function testMode() {
+  $('#top').classList.add('test'); $('#top').insertAdjacentHTML('afterbegin', '<button class="btn sm" id="skipb">Saltar</button>');
+  const b = $('#skipb');
+  let busy = false;
+  b.onclick = () => { if (busy) return; busy = true; setTimeout(() => { busy = false; }, 900); audio(); sfx.tap(); stopVoice(); resetUI();
+    if (STEPS[S.step].t === 'evo' && !(S.look && S.look.evo)) { S.look = { evo: true, wing: 0, fin: 0 }; applyLook(); }
+    if (S.step >= STEPS.length - 1) return transition(titleScreen); S.step++; transition(go); };
+}
 /* ---------- boot ---------- */
 if (S.max == null) S.max = S.step;
 if (S.accSeen == null) S.accSeen = ACC.filter(a => a.need <= totalStars()).length;
 applyLook();
-document.getElementById('loader')?.remove();
-titleScreen();
+const boot = () => { refreshPortraits(); document.getElementById('loader')?.remove(); titleScreen(); if (__TEST__) testMode(); };
+Promise.race([Promise.all([prepGirl(S.av || defaultAv()), preload('academy')]), new Promise(ok => setTimeout(ok, 6000))]).then(boot, boot)
+  .then(async () => { for (const k of ['lake', 'valley', 'flight', 'forest', 'mountain', 'sea', 'deep']) await preload(k); });
 initCloud(() => { applyLook(); if (document.querySelector('#ui .logo') && !document.querySelector('.modal')) titleScreen(); else if (document.querySelector('.amap') && !document.querySelector('.modal')) mapScreen(); });
 window.__game = { S, go, STEPS, CH2, CH3, CH4, mapScreen, levels, wardrobe, DRG, applyLook };

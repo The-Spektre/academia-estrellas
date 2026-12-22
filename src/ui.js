@@ -1,5 +1,5 @@
 /* ---------- state ---------- */
-const KEY = 'academia-estrellas-2d-v1';
+const KEY = __TEST__ ? 'academia-estrellas-prueba-v4' : 'academia-estrellas-2d-v1'; // the review copy keeps its own save
 export const S = { step: 0, n: 'Luna', d: 'Nube', stars: 0, best: {}, av: null, paint: {}, saved: false };
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o.step === 'number') Object.assign(S, o, { saved: true }); } catch (e) { }
 const snapshot = () => ({ v: 1, step: S.step, max: S.max, n: S.n, d: S.d, best: S.best, av: S.av, paint: S.paint, voice: S.voice, look: S.look, acc: S.acc, accSeen: S.accSeen });
@@ -20,7 +20,7 @@ export function exportCode() { save(); return 'AE1-' + btoa(unescape(encodeURICo
 export function importCode(c) { try { const o = JSON.parse(decodeURIComponent(escape(atob(String(c).trim().replace(/^AE1-/, '').replace(/\s+/g, ''))))); if (!okSave(o)) return false; mergeIn(o, true); save(); return true; } catch (e) { return false; } }
 export async function initCloud(onChange) {
   try {
-    if (!window.claude || !window.claude.use) return;
+    if (__TEST__ || !window.claude || !window.claude.use) return;
     const db = await window.claude.use('db'), user = await window.claude.use('user'); if (!db || !user) return;
     const id = await user.id(); if (!id) return;
     const ref = db.doc('data/users/' + id + '/game');

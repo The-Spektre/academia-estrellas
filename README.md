@@ -14,14 +14,16 @@ Juego de aventuras ilustrado con puzles, dragones y magia. Funciona en el navega
 
 ## Para modificarlo
 
-El código está en `src/` y los dibujos en `art/`. Después de un cambio:
+El código está en `src/`. Los dibujos se generan con los programas de `art/`: los fondos quedan en `img/` y los personajes, animales y objetos en `assets/`. Después de un cambio:
 
 ```
 npm install
 npm run build
 ```
 
-Eso vuelve a generar `game.js`, el archivo que carga `index.html`.
+Eso vuelve a generar `game.js`, el archivo que carga `index.html`. Con `npm run build:prueba` sale una versión para revisar, con todos los niveles abiertos y un botón «Saltar»; no la subas.
+
+Las siluetas del mapa de continentes salen de [Natural Earth](https://www.naturalearthdata.com/), de dominio público.
 
 ## App de Android
 
