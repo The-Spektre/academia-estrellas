@@ -15,7 +15,7 @@ export function makeCh3(X) {
     if (br) c.bruma = actor(bruma('brm'), 'brm');
     setCast(c);
     const lay = () => { const w = W(), h = H(), p = portraitMode(), gb = Math.max(150, h * .2), gh = p ? Math.min(h * .38, w * .8) : Math.min(h * .52, 560);
-      place(c.girl, p ? w * .2 : w * .28, gb, gh, gh / 2); place(c.olivia, p ? w * .82 : w * .72, gb, gh * .62, gh * .46); place(c.drg, p ? w * .5 : w * .45, gb + gh * .2, gh * .34); place(c.brisa, p ? w * .52 : w * .55, gb - 4, gh * .3);
+      place(c.girl, p ? w * .2 : w * .28, gb, gh, gh / 2); place(c.olivia, p ? w * .82 : w * .72, gb, gh * .62, gh * .46); place(c.drg, p ? w * .6 : w * .45, gb + gh * .2, gh * .34); place(c.brisa, p ? w * .42 : w * .55, gb - 4, gh * .3);
       if (c.bruma) place(c.bruma, p ? w * .62 : w * .6, gb + gh * (p ? .78 : .66), gh * .34, gh * .45); };
     lay(); addEventListener('resize', lay); onClean(() => removeEventListener('resize', lay));
     c.girl.onclick = () => castWand(c.girl); c.drg.onclick = () => hop(c.drg); c.brisa.onclick = () => { hop(c.brisa); tone(900, .1, 'triangle', .1); tone(1200, .15, 'triangle', .08, .08); };
@@ -39,7 +39,7 @@ export function makeCh3(X) {
      ========================================================= */
   const RUNES = [
     { r: [{ n: [4, 6, 9], t: 33, s: '4 × 6 + 9' }, { n: [3, 8, 5], t: 29, s: '3 × 8 + 5' }, { n: [7, 2, 9, 4], t: 67, s: '7 × 9 + 4' }], ops: '+×',
-      f: 'Las multiplicaciones se hacen antes que las sumas. Por eso 4 + 6 × 9 da 58 y no 90. ¡Es una regla que usan todas las calculadoras del mundo!' },
+      f: 'Las multiplicaciones se hacen antes que las sumas. Por eso 4 + 6 × 9 da 58 y no 90. ¡Es una regla que se usa en todo el mundo!' },
     { r: [{ n: [8, 4, 6, 3], t: 26, s: '8 × 4 − 6' }, { n: [36, 4, 5, 2], t: 14, s: '36 ÷ 4 + 5' }, { n: [9, 7, 3, 5], t: 58, s: '9 × 7 − 5' }], ops: '+−×÷',
       f: 'Dividir es repartir a partes iguales: 36 ÷ 4 = 9 significa que si repartes 36 caramelos entre 4 amigos, cada uno recibe 9.' },
     { r: [{ n: [2, 3, 4, 5], t: 45, s: '(4 + 5) × (2 + 3)' }, { n: [6, 2, 8, 3], t: 33, s: '(8 − 2) × 6 − 3' }, { n: [25, 3, 7, 4], t: 100, s: '25 × (7 − 3)' }], ops: '+−×÷()',
@@ -112,7 +112,7 @@ export function makeCh3(X) {
       const bolt = () => { const m = scene().querySelector('.mountain'); m.classList.remove('strike'); void m.offsetWidth; m.classList.add('strike'); const fl = document.createElement('div'); fl.className = 'lfl'; document.body.appendChild(fl); setTimeout(() => fl.remove(), 800); tone(1800, .05, 'square', .05); };
       const rumble = () => { sfx.hit(); tone(55, 1.4, 'sawtooth', .12); tone(70, 1.2, 'triangle', .14, .1); const t = $('.tbox'); t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); };
       const strike = (secs, done) => {
-        $('#tm').textContent = '¡Atenta al rayo!'; $('#tc').innerHTML = ''; $('#to').innerHTML = '';
+        $('#tm').textContent = '¡Atención al rayo!'; $('#tc').innerHTML = ''; $('#to').innerHTML = '';
         later(() => { bolt(); $('#tm').textContent = L.show === 'num' ? '¡Rayo! Cuenta los segundos...' : '¡Rayo! Cuenta los segundos (un punto por segundo)'; let s = 0;
           const iv = setInterval(() => { s++; tone(1000, .04, 'sine', .06); $('#tc').innerHTML = L.show === 'num' ? `<b>${s}</b>` : '<i></i>'.repeat(s); if (s >= secs) { clearInterval(iv); rumble(); $('#tm').textContent = '¡TRUENO!'; later(done, 900); } }, 1000);
           onClean(() => clearInterval(iv)); }, 1200 + Math.random() * 1500);
@@ -198,9 +198,9 @@ export function makeCh3(X) {
     { a: 'Mercurio', c: ['Soy el planeta más pequeño y el más cercano al Sol.'] }, { a: 'Neptuno', c: ['Soy el más lejano y en mí soplan los vientos más rápidos del sistema solar.'] }
   ];
   const WQ = [
-    { q: 'Una niña pesa 36 kg en la Tierra. En la Luna pesaría la sexta parte. ¿Cuántos kg pesaría allí?', a: 6, h: '36 ÷ 6' },
+    { q: 'Un perro grande pesa 36 kg en la Tierra. En la Luna pesaría la sexta parte. ¿Cuántos kg pesaría allí?', a: 6, h: '36 ÷ 6' },
     { q: 'En la Luna saltas 6 veces más alto. Si en la Tierra saltas 45 cm, ¿cuántos cm saltarías en la Luna?', a: 270, h: '45 × 6' },
-    { q: 'En Júpiter pesarías dos veces y media más. Si en la Tierra pesas 36 kg, ¿cuánto pesarías allí?', a: 90, h: '36 × 2 = 72, más la mitad de 36' },
+    { q: 'En Júpiter todo pesa unas dos veces y media lo que aquí. ¿Cuántos kg pesaría allí ese perro de 36 kg?', a: 90, h: '36 × 2 = 72, más la mitad de 36' },
     { q: 'En Marte las cosas pesan 3/8 de lo que pesan aquí. Una mochila de 40 kg, ¿cuántos kg pesaría en Marte?', a: 15, h: '40 ÷ 8 = 5, y después × 3' },
     { q: 'La luz del Sol tarda 8 minutos en llegar a la Tierra. ¿Cuántos segundos son?', a: 480, h: '8 × 60' }
   ];

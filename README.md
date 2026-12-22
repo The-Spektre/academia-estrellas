@@ -22,3 +22,14 @@ npm run build
 ```
 
 Eso vuelve a generar `game.js`, el archivo que carga `index.html`.
+
+## App de Android
+
+La carpeta `android/` convierte esta misma web en una app para Google Play. El juego va dentro de la app, no usa internet y no pide permisos.
+
+```
+cd android
+CLAVES_JUEGO=/ruta/keystore.properties ./gradlew bundleRelease
+```
+
+Antes de cada versión nueva, sube en uno `versionCode` en `android/app/build.gradle`. La clave de firma no está en este repositorio.

@@ -187,7 +187,7 @@ function titleScreen() {
   resetUI(); setScene('academy'); topBar(false); academyCast({ owl: false, dragon: true, title: true });
   const ch = chapOf(S.step);
   setUI(`<div class="logo"><div class="k">Capítulo ${ch} · ${CHN[ch]}</div><h1>La Academia<br>de las Estrellas</h1></div>
-  <div class="menu">${S.step > 0 ? `<button class="btn" id="cont">Continuar</button><button class="btn ghost" id="map">Mapa de aventuras</button><button class="btn ghost" id="wdb">Vestidor de ${esc(S.d)}</button><button class="btn ghost" id="new">Nueva partida</button>` : `<button class="btn" id="new">Empezar aventura</button>`}</div>`);
+  <div class="menu">${S.step > 0 ? `<button class="btn" id="cont">Continuar</button><button class="btn ghost" id="map">Mapa de aventuras</button><button class="btn ghost" id="wdb">Vestidor de ${esc(S.d)}</button><button class="btn ghost" id="new">Nueva partida</button>` : `<button class="btn" id="new">Empezar aventura</button>`}<a class="privl" href="privacidad.html">Privacidad</a></div>`);
   const fresh = () => { audio(); startMusic(); sfx.win(); S.step = 0; S.max = 0; S.stars = 0; S.d = 'Nube'; S.best = {}; S.paint = {}; transition(creator); };
   $('#new').onclick = () => { if (S.step === 0) return fresh(); sfx.tap(); modal('<h3>¿Empezar de cero?</h3><p>Se borrarán tus estrellas y los niveles superados. Si solo quieres repetir un nivel, usa el Mapa de aventuras.</p>', 'Cancelar', () => { }, 'Sí, empezar de cero', fresh); };
   if ($('#cont')) $('#cont').onclick = () => { audio(); startMusic(); sfx.win(); transition(go); };
@@ -310,7 +310,7 @@ function slideStep(next, st) {
     L.m.forEach((r, y) => [...r].forEach((c, x) => { if (c === '#') add(ROCK, x, y, 'rock'); if (c === 'o') add(SNOW, x, y, 'snowm'); }));
     stars.forEach(s => s.el = add(STAR, s.x, s.y, 'star'));
     const dg = add(dragonSVG('drg'), S0[0], S0[1], 'hero');
-    const lay = () => { const w = W(), h = H(), p = portraitMode(); const B = Math.min(w * .92, h * (p ? .5 : .6), 600); bd.style.width = bd.style.height = B + 'px'; bd.style.setProperty('--c', (B / N) + 'px'); cube.style.setProperty('--s', Math.min(B * .26, 120) + 'px'); };
+    const lay = () => { const w = W(), h = H(), p = portraitMode(); const cb = document.querySelector('.controls'), room = p && cb ? innerHeight - cb.offsetHeight - 14 - 24 - parseFloat(getComputedStyle(play).paddingTop) : 1e4; const B = Math.max(180, Math.min(w * .92, h * (p ? .5 : .6), 600, room / 1.27)); bd.style.width = bd.style.height = B + 'px'; bd.style.setProperty('--c', (B / N) + 'px'); cube.style.setProperty('--s', Math.min(B * .26, 120) + 'px'); };
     lay(); addEventListener('resize', lay); onClean(() => removeEventListener('resize', lay));
     let pos = [...S0], hist = [], moves = 0, moving = false, done = false;
     const setPos = (x, y, ms = 0) => { dg.style.transition = ms ? `left ${ms}ms cubic-bezier(.25,.55,.25,1), top ${ms}ms cubic-bezier(.25,.55,.25,1)` : 'none'; dg.style.setProperty('--x', x); dg.style.setProperty('--y', y); dg.style.zIndex = 11 + y * 2; };
@@ -318,6 +318,7 @@ function slideStep(next, st) {
     setUI(`<div class="hud-top"><div class="chip">${portraits[L.a]}<span>Nivel ${li + 1}/3 · Rescata a ${L.name}</span></div><div class="chip">Movimientos <b id="mv">0</b> · ideal ${L.opt}</div></div>
       <div class="controls"><div class="pad"><button data-d="L" aria-label="Izquierda">${arrow(-90)}</button><button data-d="U" aria-label="Arriba">${arrow(0)}</button><button data-d="D" aria-label="Abajo">${arrow(180)}</button><button data-d="R" aria-label="Derecha">${arrow(90)}</button></div>
       <div class="row"><button class="btn ghost sm" id="undo">Deshacer</button><button class="btn ghost sm" id="rs">Reiniciar</button></div></div>`);
+    lay();
     const mvEl = $('#mv');
     const move = d => {
       if (moving || done) return; audio();

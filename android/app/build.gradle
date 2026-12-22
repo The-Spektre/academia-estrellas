@@ -1,0 +1,76 @@
+plugins { id 'com.android.application' }
+
+/** Reúne el juego (la misma web de la raíz del repo) y lo prepara para funcionar sin internet. */
+abstract class PrepararJuego extends DefaultTask {
+    @InputFiles abstract ConfigurableFileCollection getJuego()
+    @InputDirectory abstract DirectoryProperty getFuentes()
+    @InputDirectory abstract DirectoryProperty getExtras()
+    @OutputDirectory abstract DirectoryProperty getSalida()
+    @Inject abstract FileSystemOperations getFs()
+
+    @TaskAction
+    void preparar() {
+        fs.sync { from(juego); from(fuentes) { into 'fonts' }; from(extras); into(salida) }
+        ['index.html', 'privacidad.html'].each { nombre ->
+            def f = salida.file(nombre).get().asFile
+            def t = f.getText('UTF-8')
+            t = t.replaceAll(/(?m)^<meta (property="og:|name="twitter:)[^>]*>\n/, '')
+            t = t.replaceAll(/(?m)^<link rel="(manifest|apple-touch-icon|icon)"[^>]*>\n/, '')
+            t = t.replaceFirst('</title>', '</title>\n<script src="android-bridge.js"></script>')
+            if (t.contains('googleapis') || !t.contains('android-bridge.js')) throw new GradleException("No se ha podido preparar $nombre")
+            f.setText(t, 'UTF-8')
+        }
+    }
+}
+
+def web = rootProject.file('..')
+def preparar = tasks.register('prepararJuego', PrepararJuego) {
+    juego.from(new File(web, 'index.html'), new File(web, 'game.js'), new File(web, 'privacidad.html'))
+    fuentes = new File(web, 'fonts')
+    extras = layout.projectDirectory.dir('src/main/web')
+}
+androidComponents.onVariants(androidComponents.selector().all()) { v ->
+    v.sources.assets.addGeneratedSourceDirectory(preparar) { it.salida }
+}
+
+// La clave de firma nunca va en el repositorio.
+def claves = new Properties()
+def fClaves = file(System.getenv('CLAVES_JUEGO') ?: rootProject.file('keystore.properties'))
+if (fClaves.exists()) fClaves.withInputStream { claves.load(it) }
+
+android {
+    namespace 'com.academiaestrellas.juego'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.academiaestrellas.juego'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    signingConfigs {
+        if (claves.storeFile) {
+            subida {
+                storeFile new File(fClaves.parentFile, claves.storeFile)
+                storePassword claves.storePassword
+                keyAlias claves.keyAlias
+                keyPassword claves.storePassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (claves.storeFile) signingConfig signingConfigs.subida
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+}

@@ -248,7 +248,7 @@ export function makeCh4(X) {
         const iv = setInterval(() => { c--; if (c > 0) { show(c); tone(660, .15, 'triangle', .15); } else { clearInterval(iv); show('¡Nada!'); tone(990, .3, 'triangle', .18); sfx.whoosh(); running = true; } }, 800); onClean(() => clearInterval(iv)); };
       const fail = () => setTimeout(() => modal(`<div class="pic">${portraits.d}</div><h3>¡Uy! La corriente os ha atrapado</h3><p>Has cogido ${got} perlas. ¡Otra vez!</p>`, 'Reintentar', () => transition(run)), 600);
       const win = () => { const rate = got >= 40 ? 3 : got >= 22 ? 2 : 1; finish('sw', rate); sfx.win(); chaser.classList.add('lost');
-        setTimeout(() => modal(`<div class="pic">${portraits.d}</div><h3>¡Habéis escapado de la Bruma!</h3>${starsRow(rate)}<p>${got} perlas${rate < 3 ? ' · 3 estrellas con 40' : ''}</p>${fact('Las perlas nacen dentro de algunas conchas cuando entra un granito de arena: la ostra lo va cubriendo capa a capa durante años.')}`, 'Continuar', next, rate < 3 ? 'Repetir' : null, () => transition(run)), 500); };
+        setTimeout(() => modal(`<div class="pic">${portraits.d}</div><h3>¡Habéis escapado de la Bruma!</h3>${starsRow(rate)}<p>${got} perlas${rate < 3 ? ' · 3 estrellas con 40' : ''}</p>${fact('Las perlas nacen dentro de algunas conchas cuando se cuela dentro algo muy pequeño: la ostra lo va cubriendo capa a capa durante años.')}`, 'Continuar', next, rate < 3 ? 'Repetir' : null, () => transition(run)), 500); };
       countdown();
     };
     run();

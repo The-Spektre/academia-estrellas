@@ -291,7 +291,7 @@ ${Object.entries(CONT).map(([k, [n, c, d, [x, y]]]) => `<text x="${x}" y="${y + 
           setTimeout(() => { toast(`¡Luz ${LTGT[round][0].toLowerCase()}!`); round++; if (round < 4) { on.clear(); $('#pr').textContent = round + 1; show(); busy = false; } else win(); }, 1100); }
       });
       const win = () => { const rate = tries <= 14 ? 3 : tries <= 24 ? 2 : 1; finish('p2', rate);
-        setTimeout(() => modal(`<div class="pic">${portraits.d}</div><h3>¡Eres una maga de la luz!</h3>${starsRow(rate)}<p>Rojo + verde = ¡amarillo! La luz se mezcla al revés que la pintura.</p>${fact('Las pantallas de los móviles solo tienen lucecitas rojas, verdes y azules, diminutas. ¡Mezclándolas forman todos los colores que ves!')}`, 'Continuar', next, rate < 3 ? 'Repetir' : null, () => transition(run)), 800); };
+        setTimeout(() => modal(`<div class="pic">${portraits.d}</div><h3>¡Dominas la magia de la luz!</h3>${starsRow(rate)}<p>Rojo + verde = ¡amarillo! La luz se mezcla al revés que la pintura.</p>${fact('Las pantallas de los móviles solo tienen lucecitas rojas, verdes y azules, diminutas. ¡Mezclándolas forman todos los colores que ves!')}`, 'Continuar', next, rate < 3 ? 'Repetir' : null, () => transition(run)), 800); };
       show();
     };
     if (st.intro) intro(st.intro, 3, run); else run();

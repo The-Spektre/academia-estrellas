@@ -18,8 +18,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE: mágico, cálido y emocionante; juego de móvil comercial.
    IDEA: cada pantalla es una ilustración nocturna o de atardecer por capas que respira y se mueve.
@@ -144,6 +143,7 @@ button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 @keyframes in{from{opacity:0;transform:translateY(-24px) scale(.96)}}
 .logo .k{font:700 clamp(15px,2vw,19px) Fredoka,sans-serif;letter-spacing:.06em;color:var(--celeste)}
 .logo h1{margin-top:2px;font-size:clamp(40px,6.2vw,72px);line-height:.98;background:linear-gradient(180deg,#fff 20%,#f0e2ff 55%,#a9dcff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5a38b8) drop-shadow(0 10px 28px rgba(150,100,255,.65))}
+.privl{align-self:center;padding:6px 16px;font-size:14px;color:#fff;text-decoration:none;border-radius:99px;background:rgba(24,14,62,.55)}
 .menu{position:absolute;right:max(5vw,calc(50% - 600px));bottom:max(7vh,var(--sab));width:min(380px,90vw);display:flex;flex-direction:column;gap:12px;animation:in 1s cubic-bezier(.2,.8,.2,1) backwards .7s}
 /* creator */
 .creator{position:absolute;right:max(4vw,calc(50% - 600px));top:50%;transform:translateY(-50%);width:min(430px,92vw);max-height:92vh;overflow:auto;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
@@ -191,7 +191,7 @@ button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 #veil{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 40%,#2a1a6a,#0d0830);opacity:0;pointer-events:none;transition:opacity .4s}
 #veil.on{opacity:1;pointer-events:auto}
 #flash{position:fixed;inset:0;z-index:31;background:#fff;opacity:0;pointer-events:none;transition:opacity .5s}
-#flash.on{opacity:1;transition:opacity .08s}
+#flash.on{opacity:.6;transition:opacity .3s}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;box-shadow:inset 0 0 120px 40px rgba(255,40,80,.6);opacity:0}
 body.hurt::after{animation:hurt .5s}@keyframes hurt{20%{opacity:1}}
 #loader{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#0d0830;font:600 22px Fredoka,sans-serif}
@@ -237,7 +237,7 @@ body.hurt::after{animation:hurt .5s}@keyframes hurt{20%{opacity:1}}
 .obj.gone>svg{animation:got .35s forwards}@keyframes got{to{transform:scale(1.8);opacity:0}}
 .obj.passed>svg{animation:passed .5s forwards}@keyframes passed{to{transform:scale(1.4);opacity:0;filter:drop-shadow(0 0 20px #ffd86b)}}
 .obj.storm>svg{animation:stw 1.6s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(30,20,60,.5))}@keyframes stw{50%{transform:scale(1.05,.96)}}
-.obj.storm .bolt{animation:bolt 1.3s steps(1) infinite}@keyframes bolt{0%,60%{opacity:0}61%,80%{opacity:1}81%{opacity:0}90%{opacity:1}}
+.obj.storm .bolt{animation:bolt 2.6s ease-in-out infinite}@keyframes bolt{0%,40%{opacity:.25}70%{opacity:1}100%{opacity:.25}}
 .prog{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(12px,var(--sat)) + 100px);width:min(420px,70vw);height:10px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;pointer-events:none}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--celeste),var(--lila),var(--rosa));border-radius:99px}
 .hearts{gap:4px}.hearts svg{width:24px;height:24px;fill:rgba(255,255,255,.2);transition:fill .3s}.hearts svg.on{fill:#ff6b9a;filter:drop-shadow(0 0 6px rgba(255,100,150,.7))}
@@ -281,7 +281,7 @@ body.hurt::after{animation:hurt .5s}@keyframes hurt{20%{opacity:1}}
   .hud-top{top:calc(max(8px,var(--sat)) + 46px)}
   #top{padding-top:8px;padding-bottom:4px}
   .hint.top3{top:96px;font-size:15px;padding:6px 14px}
-  #play.board-wrap{padding:96px 12px 70px}
+  #play.board-wrap{padding:100px 12px 14px}
   .controls{left:auto;right:10px;bottom:10px;flex-direction:column;width:auto}
   .controls .row{flex-direction:column}
   .pad{display:grid;grid-template-columns:repeat(2,48px)}
@@ -398,15 +398,15 @@ body.fog::before{animation:fog 1s}@keyframes fog{25%{opacity:1}}
 /* ================= chapter 3 ================= */
 .mountain .bolt{opacity:0}
 .mountain.storm .b1{animation:bolt3 7s infinite 1.2s}.mountain.storm .b2{animation:bolt3 9s infinite 4s}
-@keyframes bolt3{0%,93%{opacity:0}94%{opacity:1}95%{opacity:.2}96%,97%{opacity:1}100%{opacity:0}}
+@keyframes bolt3{0%,88%{opacity:0}93%{opacity:.6}100%{opacity:0}}
 .flashsky{position:absolute;inset:0;background:#e8e0ff;opacity:0;pointer-events:none;mix-blend-mode:overlay}
 .mountain.storm .flashsky{animation:bolt3 7s infinite 1.2s}
 .stormcl{animation:dr2 30s ease-in-out infinite alternate}@keyframes dr2{to{transform:translateX(-40px)}}
 
 .actor.animal.brs{filter:drop-shadow(0 8px 10px rgba(10,20,50,.35))}
 .mountain.strike .bolt{animation:strike3 .9s!important}
-@keyframes strike3{0%{opacity:1}15%{opacity:.2}25%,40%{opacity:1}100%{opacity:0}}
-.lfl{position:fixed;inset:0;pointer-events:none;z-index:8;background:#f0ecff;opacity:0;animation:lfl .7s forwards}@keyframes lfl{0%{opacity:.85}12%{opacity:.1}22%{opacity:.6}100%{opacity:0}}
+@keyframes strike3{0%{opacity:0}20%,40%{opacity:1}100%{opacity:0}}
+.lfl{position:fixed;inset:0;pointer-events:none;z-index:8;background:#f0ecff;opacity:0;animation:lfl .7s forwards}@keyframes lfl{0%{opacity:0}25%{opacity:.45}100%{opacity:0}}
 /* runes */
 .door{position:relative;width:min(92vw,560px);padding:18px 18px 16px;border-radius:120px 120px 26px 26px;text-align:center;background:linear-gradient(180deg,#5a6a9a,#33406e 60%,#262f58);border:4px solid #8ea4d8;box-shadow:inset 0 0 0 6px rgba(20,26,60,.35),0 0 40px rgba(143,211,255,.25),0 24px 40px rgba(5,10,40,.5);transition:box-shadow .5s,filter .5s}
 .door::before{content:"";position:absolute;inset:10px;border-radius:110px 110px 18px 18px;border:2px dashed rgba(191,239,255,.35);pointer-events:none}
@@ -654,5 +654,9 @@ body.fog::before{animation:fog 1s}@keyframes fog{25%{opacity:1}}
 <div id="veil"></div>
 <div id="flash"></div>
 <script src="game.js"></script>
+<script>
+/* Para jugar sin conexión en el navegador. En la app de Android no hace falta: el juego va dentro. */
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.AndroidVoice) navigator.serviceWorker.register('sw.js').catch(function () { });
+</script>
 </body>
 </html>
