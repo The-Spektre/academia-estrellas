@@ -1,3 +1,5 @@
+<img src="icons/logo.svg" width="140" alt="Escudo de la Academia de las Estrellas">
+
 # La Academia de las Estrellas
 
 Juego de aventuras ilustrado con puzles, dragones y magia. Funciona en el navegador del móvil, la tablet y el ordenador, sin instalar nada.
