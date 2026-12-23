@@ -248,6 +248,7 @@ for style in(0,1,2):
             q+=R([(x+s*m*.8,y+s*m*.3)for x,y in p],[1]+[m*ww]*(len(p)-2)+[.5],c,f'opacity="{op*.8}" {B(1)}')
         return part(rib(p,w),base,q,HL,2)
     # side locks (behind bangs)
+    # (the fade uses colour names: emit() would paint hex values into the recolour mask)
     cap='M -134 44 C -160 -50 -142 -126 -80 -160 C -46 -184 2 -188 27 -175 C 50 -184 74 -170 96 -152 C 146 -114 152 -40 138 36 C 128 0 114 -30 96 -54 C 80 -74 62 -90 44 -106 C 30 -66 -2 -36 -46 -20 C -84 -8 -112 14 -134 44 Z'
     ci=''
     # strands left of part
@@ -269,7 +270,7 @@ for style in(0,1,2):
     ci+=R([(-140,30),(-146,-60),(-96,-146),(0,-176)],[10,12,12,6],'#c99bd8',f'opacity=".45" {B(3)}')
     ci+=S('M43 -108 C 46 -130 40 -156 28 -178',HL,3,'opacity=".7"')
     h.append(part(cap,'url(#gHairF)',ci,HL,2.6))
-    defs.append('<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="-62" x2="0" y2="6"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="mf" maskUnits="userSpaceOnUse" x="-220" y="-200" width="440" height="480"><rect x="-220" y="-200" width="440" height="480" fill="url(#fade)"/></mask>')
+    defs.append('<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="-62" x2="0" y2="6"><stop offset="0" stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient><mask id="mf" maskUnits="userSpaceOnUse" x="-220" y="-200" width="440" height="480"><rect x="-220" y="-200" width="440" height="480" fill="url(#fade)"/></mask>')
     h.append('<g id="lockL" mask="url(#mf)">'+lk(*LK[style][0])+lk(*LK[style][1])+'</g>')
     h.append('<g id="lockR" mask="url(#mf)">'+lk(*LK[style][2])+lk(*LK[style][3])+'</g>')
     # bang tips breaking the edge

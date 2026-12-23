@@ -1,6 +1,6 @@
 /* Guarda el juego en el dispositivo para poder jugar sin internet.
    Con conexión se usa siempre la versión más nueva; sin ella, la guardada. */
-const CACHE = 'academia-3';
+const CACHE = 'academia-4';
 const FILES = ['./', 'index.html', 'game.js', 'privacidad.html', 'fonts/fonts.css', 'fonts/fredoka.woff2', 'fonts/nunito.woff2', 'manifest.webmanifest', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   ...['academyL_a', 'academyL_b', 'academyL_c', 'academyP_a', 'academyP_b', 'academyP_c', 'cellarL_a', 'cellarL_b', 'cellarP_a', 'cellarP_b', 'deepL_a', 'deepP_a', 'deep_s1', 'deep_s2', 'deep_s3', 'flightL_a', 'flightP_a', 'flight_s1', 'flight_s2', 'flight_s3', 'forestL_a', 'forestL_b', 'forestL_c', 'forestP_a', 'forestP_b', 'forestP_c', 'lakeL_a', 'lakeL_b', 'lakeP_a', 'lakeP_b', 'mountainL_a', 'mountainL_b', 'mountainP_a', 'mountainP_b', 'seaL_a', 'seaL_b', 'seaL_c', 'seaP_a', 'seaP_b', 'seaP_c', 'stormcloud', 'valleyL_a', 'valleyP_a', 'valley_over'].map(n => `img/${n}.webp`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
