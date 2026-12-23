@@ -321,7 +321,8 @@ export function makeCh4(X) {
     const keys = ['tp0', 'tp1', 'ice', 'sw', 'au0', 'au1', 'tp2', 'gift'], max = keys.length * 3, got = keys.reduce((a, k) => a + (S.best[k] || 0), 0);
     const iv = setInterval(() => sparks(Math.random() * W(), H() * (.12 + Math.random() * .3), 24, COLS, 140, 9), 700); onClean(() => clearInterval(iv));
     setUI(`<div class="glass panel end pop"><h2>¡Capítulo 4 completado!</h2><p>${esc(S.n)}, ${esc(S.d)} y Marea han encendido las auroras y la Bruma por fin tiene colores.</p>
-    <div class="chip big"><span class="mstar">${STAR}</span>${got} de ${max} estrellas</div><p class="soon">Con tus estrellas desbloqueas accesorios para ${esc(S.d)}</p><div class="row"><button class="btn" id="wd">Vestir a ${esc(S.d)}</button><button class="btn ghost" id="again">Repetir el capítulo 4</button><button class="btn ghost" id="home">Inicio</button></div></div>`);
+    <div class="chip big"><span class="mstar">${STAR}</span>${got} de ${max} estrellas</div><p class="soon">Con tus estrellas desbloqueas accesorios para ${esc(S.d)}</p><div class="row"><button class="btn" id="ch5">¡Al Capítulo 5!</button><button class="btn ghost" id="wd">Vestir a ${esc(S.d)}</button><button class="btn ghost" id="again">Repetir el capítulo 4</button><button class="btn ghost" id="home">Inicio</button></div></div>`);
+    $('#ch5').onclick = () => { sfx.win(); X.toCh5(); };
     $('#wd').onclick = () => { sfx.tap(); X.wardrobe(); };
     $('#again').onclick = () => { sfx.tap(); restart(); }; $('#home').onclick = () => { sfx.tap(); X.home(); };
   }
@@ -349,5 +350,5 @@ export function makeCh4(X) {
   const titles = ['El Mar de las Auroras', 'Los témpanos', 'Los témpanos', 'Un llanto bajo el hielo', 'Libera a Marea', 'Nube evoluciona', 'Nube evoluciona', 'Persecución submarina', 'Persecución submarina', 'La Puerta de las Auroras', 'El baile de las auroras', 'El baile de las auroras', 'Los últimos témpanos', 'Los colores de la Bruma', 'Los colores de la Bruma', 'Una nueva amiga', 'Final del capítulo'];
   const handlers = { floe: floeStep, ice: iceStep, evo: evoStep, swim: swimStep, aurora: auroraStep, gift: giftStep, end4: endStep4 };
   const dlgScene = st => seaCast({ marea: st.marea, frozen: st.frozen, bruma: st.bruma, color: st.color, aur: !!st.aur });
-  return { steps, titles, handlers, dlgScene, genOp, ICEQ, brumaPaint };
+  return { steps, titles, handlers, dlgScene, genOp, ICEQ, brumaPaint, PCOL };
 }

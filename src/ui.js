@@ -95,9 +95,9 @@ const pickVoice = () => { if (!SS) return; const vs = SS.getVoices().filter(v =>
   const score = v => (/es[-_]ES/i.test(v.lang) ? 4 : /es[-_](MX|US|419)/i.test(v.lang) ? 2 : 1) + (/google|natural|neural|premium|enhanced|mónica|monica|paulina|helena|elvira|lucia|lucía/i.test(v.name) ? 3 : 0) + (v.localService ? 0 : 1);
   VOICE = vs.sort((a, b) => score(b) - score(a))[0]; };
 if (SS) { pickVoice(); SS.onvoiceschanged = pickVoice; }
-const VP = { o: [.95, 1], p: [1.25, 1.02], d: [1.9, 1.1], b: [.55, .92], x: [1, .97], k: [1.45, 1.05], m: [1.6, 1.05], c: [1.05, 1] };
+const VP = { o: [.95, 1], p: [1.25, 1.02], d: [1.9, 1.1], b: [.55, .92], x: [1, .97], k: [1.45, 1.05], m: [1.6, 1.05], c: [1.05, 1], t: [.7, .94], e: [1.6, 1.1], peng: [1.5, 1.02] };
 let TTS = null, ttsDenied = false, ttsBad = 0;
-const TV = { o: 'rounded', p: 'airy', d: 'glassy', b: 'rounded', x: 'buttery', k: 'airy', m: 'glassy', c: 'airy' };
+const TV = { o: 'rounded', p: 'airy', d: 'glassy', b: 'rounded', x: 'buttery', k: 'airy', m: 'glassy', c: 'airy', t: 'buttery', e: 'glassy', peng: 'airy' };
 try { if (window.claude && window.claude.use) Promise.resolve(window.claude.use('tts')).then(t => { if (t && t.speak) { TTS = t; try { if (!localStorage.getItem('ae-voice2')) { localStorage.setItem('ae-voice2', '1'); S.voice = true; save(); } } catch (e) { } document.dispatchEvent(new Event('voicechange')); } }).catch(() => { }); } catch (e) { }
 const hasSS = () => !!SS && !ttsDenied;
 export const voiceAvail = () => !ttsDenied && (!!TTS || !!SS);
@@ -126,7 +126,7 @@ export function warmVoice() { if (voiceWarm || !SS || TTS) return; voiceWarm = t
 export function toggleVoice() { if (!voiceAvail()) { S.voice = false; return false; } S.voice = !voiceOn(); if (!S.voice) stopVoice(); save(); return voiceOn(); }
 
 /* ---------- dialogue ---------- */
-export const WHO = { o: 'Profesora Olivia', d: null, b: 'Bruma Gris', x: 'Narrador', k: 'Brisa', m: 'Marea', c: 'Bruma' };
+export const WHO = { o: 'Profesora Olivia', d: null, b: 'Bruma Gris', x: 'Narrador', k: 'Brisa', m: 'Marea', c: 'Bruma', t: 'Telmo', e: 'Enredo', peng: 'Copito' };
 export const portraits = {};
 export let onSpeak = null; export const setOnSpeak = f => onSpeak = f;
 export function dialog(lines, done) {

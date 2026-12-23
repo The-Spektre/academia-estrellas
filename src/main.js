@@ -1,9 +1,10 @@
-import { girlSVG, dragonSVG, olivia, bunny, fox, penguin, bruma, brisa, marea, DRG, LOOKC, ACC, egg, ANIMAL, portrait, STAR, AV, defaultAv, pedestal, obj, objIn, prepGirl } from './art.js';
-import { academyBg, lakeBg, valleyBg, flightBg, forestBg, mountainBg, seaBg, deepBg, VALLEY_REGIONS, preload } from './bg.js';
+import { girlSVG, dragonSVG, olivia, bunny, fox, penguin, bruma, brisa, marea, telmo, enredo, DRG, LOOKC, ACC, egg, ANIMAL, portrait, STAR, AV, defaultAv, pedestal, obj, objIn, prepGirl } from './art.js';
+import { academyBg, lakeBg, valleyBg, flightBg, forestBg, mountainBg, seaBg, deepBg, cellarBg, VALLEY_REGIONS, preload } from './bg.js';
 /* global __TEST__ */
 import { makeCh2 } from './ch2.js';
 import { makeCh3 } from './ch3.js';
 import { makeCh4 } from './ch4.js';
+import { makeCh5 } from './ch5.js';
 import { S, save, $, esc, fill, addStars, audio, startMusic, toggleMusic, duckMusic, sfx, tone, dialog, modal, toast, starsRow, portraits, setOnSpeak, speak, stopVoice, toggleVoice, voiceOn, voiceAvail, totalStars, cloudOn, exportCode, importCode, initCloud } from './ui.js';
 
 if (!S.av) S.av = defaultAv();
@@ -15,7 +16,7 @@ const onClean = f => cleanup.push(f);
 function clearScene() { cleanup.forEach(f => { try { f(); } catch (e) { } }); cleanup = []; }
 
 /* ---------- portraits ---------- */
-function refreshPortraits() { Object.assign(portraits, { p: portrait('g', S.av), d: portrait('d'), o: portrait('o'), b: portrait('b'), x: portrait('x'), bunny: portrait('bunny'), fox: portrait('fox'), peng: portrait('peng'), k: portrait('k'), m: portrait('m') }); }
+function refreshPortraits() { Object.assign(portraits, { p: portrait('g', S.av), d: portrait('d'), o: portrait('o'), b: portrait('b'), x: portrait('x'), bunny: portrait('bunny'), fox: portrait('fox'), peng: portrait('peng'), k: portrait('k'), m: portrait('m'), t: portrait('t'), e: portrait('e') }); }
 refreshPortraits();
 
 /* ---------- particles ---------- */
@@ -43,20 +44,22 @@ function castWand(girlEl) {
 function hop(el) { el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); }
 
 /* ---------- scene setup ---------- */
+/* touch devices get the light version of the effects */
+const LITE = matchMedia('(pointer:coarse)').matches; document.documentElement.classList.toggle('lite', LITE);
+/* no native picture dragging or long press menus: in some Android browsers they can freeze the screen */
+['dragstart', 'contextmenu'].forEach(t => addEventListener(t, e => { if (!e.target.closest || !e.target.closest('input')) e.preventDefault(); }));
 function setScene(kind) {
   clearScene();
-  const bg = kind === 'academy' ? academyBg() : kind === 'lake' ? lakeBg() : kind === 'valley' ? valleyBg() : kind === 'flight' ? flightBg() : kind === 'forest' ? forestBg() : kind === 'mountain' ? mountainBg() : kind === 'sea' ? seaBg() : kind === 'deep' ? deepBg() : academyBg();
+  const bg = kind === 'academy' ? academyBg() : kind === 'lake' ? lakeBg() : kind === 'valley' ? valleyBg() : kind === 'flight' ? flightBg() : kind === 'forest' ? forestBg() : kind === 'mountain' ? mountainBg() : kind === 'sea' ? seaBg() : kind === 'deep' ? deepBg() : kind === 'cellar' ? cellarBg() : academyBg();
   scene.className = 'scene-' + kind; scene.innerHTML = bg + '<div id="actors"></div><div id="play"></div>';
-  if (kind === 'academy') { const f = scene.querySelector('#flies'); if (f) f.innerHTML = fliesHTML(); }
   const lw = [...scene.querySelectorAll('.lw')];
   const mv = e => { const x = e.clientX / W() - .5, y = e.clientY / H() - .5; lw.forEach(l => l.style.transform = `translate3d(${(-x * l.dataset.k).toFixed(1)}px,${(-y * l.dataset.k * .5).toFixed(1)}px,0)`); };
-  addEventListener('pointermove', mv); onClean(() => removeEventListener('pointermove', mv));
+  if (!LITE) { addEventListener('pointermove', mv); onClean(() => removeEventListener('pointermove', mv)); }
   blinkLoop();
   if (kind === 'academy') frameAcademy();
   if (kind === 'valley') frameValley();
   return kind;
 }
-function fliesHTML() { let s = ''; for (let i = 0; i < 20; i++) { const x = Math.random() * 1600, y = 480 + Math.random() * 360; s += `<g class="fly" style="animation-delay:${(Math.random() * 6).toFixed(2)}s;animation-duration:${(5 + Math.random() * 4).toFixed(1)}s"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="9" fill="#fff3a0" opacity=".25"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="2.6" fill="#fffbe0"/></g>`; } return s; }
 function frameAcademy() {
   const f = () => { const p = portraitMode(); const L2 = scene.querySelector('#L2'), L0 = scene.querySelector('#L0'); if (L2) L2.setAttribute('viewBox', p ? '640 -300 1000 1150' : '0 0 1600 900'); if (L0) L0.setAttribute('viewBox', p ? '0 0 1100 900' : '0 0 1600 900'); };
   f(); addEventListener('resize', f); onClean(() => removeEventListener('resize', f));
@@ -114,7 +117,7 @@ function academyCast({ girl = true, owl = true, eggOn = false, dragon = false, t
   if (cast.drg) cast.drg.onclick = () => { hop(cast.drg); [1400, 1700, 1500].forEach((f, i) => tone(f, .12, 'sine', .08, i * .09)); };
   if (cast.olivia) cast.olivia.onclick = () => { hop(cast.olivia); tone(520, .2, 'triangle', .1); tone(660, .3, 'triangle', .1, .12); };
 }
-setOnSpeak(w => { if (w === 'p' && cast.girl) castWand(cast.girl); if (w === 'd' && cast.drg) hop(cast.drg); if (w === 'o' && cast.olivia) hop(cast.olivia); if (w === 'b' && cast.bruma) hop(cast.bruma); });
+setOnSpeak(w => { if (w === 'p' && cast.girl) castWand(cast.girl); if (w === 'd' && cast.drg) hop(cast.drg); if (w === 'o' && cast.olivia) hop(cast.olivia); if (w === 'b' && cast.bruma) hop(cast.bruma); const f = { t: 'telmo', e: 'enredo', peng: 'peng', c: S.step >= CH5 && 'bruma', m: S.step >= CH5 && 'marea' }[w]; if (f && cast[f]) hop(cast[f]); });
 
 /* ---------- story ---------- */
 const STEPS = [
@@ -171,6 +174,7 @@ function go() {
   checkUnlocks();
   if (st.t === 'dlg') {
     setScene(st.sc);
+    if (S.step >= CH5) { C5.dlgScene(st); return dialog(st.l, next); }
     if (st.sc === 'academy') academyCast(st.cast || {});
     if (st.sc === 'lake') lakeCast();
     if (st.sc === 'flight') flightIdle();
@@ -180,7 +184,7 @@ function go() {
     if (st.sc === 'sea') C4.dlgScene(st);
     dialog(st.l, next);
   }
-  else ({ egg: eggStep, name: nameStep, slide: slideStep, flight: flightStep, music: musicStep, paint: paintStep, end: endStep, ...C2.handlers, ...C3.handlers, ...C4.handlers })[st.t](next, st, S.step >= CH4 ? restart4 : S.step >= CH3 ? restart3 : restart2);
+  else ({ egg: eggStep, name: nameStep, slide: slideStep, flight: flightStep, music: musicStep, paint: paintStep, end: endStep, ...C2.handlers, ...C3.handlers, ...C4.handlers, ...C5.handlers })[st.t](next, st, S.step >= CH5 ? restart5 : S.step >= CH4 ? restart4 : S.step >= CH3 ? restart3 : restart2);
 }
 function transition(fn) { stopVoice(); const v = $('#veil'); v.classList.add('on'); setTimeout(() => { fn(); requestAnimationFrame(() => v.classList.remove('on')); }, 420); }
 
@@ -199,13 +203,15 @@ function titleScreen() {
 }
 
 /* ---------- adventure map (level select) ---------- */
-const CHN = { 1: 'El huevo de estrellas', 2: 'El Bosque de Cristal', 3: 'Las Montañas del Trueno', 4: 'El Mar de las Auroras' };
+const CHN = { 1: 'El huevo de estrellas', 2: 'El Bosque de Cristal', 3: 'Las Montañas del Trueno', 4: 'El Mar de las Auroras', 5: 'La Red de los Mensajes' };
 const LV = { slide: i => ['Rescate en el hielo', 'El lago grande', 'Hielo y nieve'][i], flight: () => 'Vuelo entre tormentas', music: () => 'El Árbol Cantor', paint: () => 'Pintar el valle',
   bal: i => 'La balanza ' + (i + 1), light: i => 'Flores de luz ' + (i + 1), geo: i => 'Mapa de los Mundos ' + (i + 1), pot: i => ['Pociones de color', 'Colores suaves', 'Linternas de luz'][i], duel: () => 'Duelo con la Bruma',
   rune: i => 'Puerta de las runas ' + (i + 1), thunder: i => 'Rayo y trueno ' + (i + 1), animal: i => ['Cadenas alimentarias', 'Cadenas con trampa', '¿Quién soy?'][i], planet: i => ['El sistema solar', '¿Qué planeta soy?', 'Pesos espaciales'][i], const: () => 'Las constelaciones',
-  floe: i => ['Los témpanos', 'Témpanos y divisiones', 'Témpanos dobles'][i], ice: () => 'Libera a Marea', swim: () => 'Persecución submarina', aurora: i => 'Baile de las auroras ' + (i + 1), gift: () => 'Los colores de la Bruma' };
+  floe: i => ['Los témpanos', 'Témpanos y divisiones', 'Témpanos dobles'][i], ice: () => 'Libera a Marea', swim: () => 'Persecución submarina', aurora: i => 'Baile de las auroras ' + (i + 1), gift: () => 'Los colores de la Bruma',
+  tubes: () => 'Los tubos de aire', photo: i => 'La foto del abuelo ' + (i + 1), fax: i => ['El fax', 'El fax con cuentas'][i], lamps: () => 'Los cinco faroles', fibre: i => ['El hilo de luz', 'El hilo con curvas'][i], trust: () => '¿Quién lo envía?', repair: () => 'El gran arreglo' };
 const KEYOF = { slide: i => 's' + i, flight: () => 'f', music: () => 'm', paint: () => 'p', bal: i => 'b' + i, light: i => 'l' + i, geo: i => 'g' + i, pot: i => 'p' + i, duel: () => 'duel',
-  rune: i => 'r' + i, thunder: i => 't' + i, animal: i => 'a' + i, planet: i => 'pl' + i, const: () => 'con', floe: i => 'tp' + i, ice: () => 'ice', swim: () => 'sw', aurora: i => 'au' + i, gift: () => 'gift' };
+  rune: i => 'r' + i, thunder: i => 't' + i, animal: i => 'a' + i, planet: i => 'pl' + i, const: () => 'con', floe: i => 'tp' + i, ice: () => 'ice', swim: () => 'sw', aurora: i => 'au' + i, gift: () => 'gift',
+  tubes: () => 'tb', photo: i => 'ft' + i, fax: i => 'fx' + i, lamps: () => 'fr', fibre: i => 'hl' + i, trust: () => 'qe', repair: () => 'ga' };
 function levels() {
   const out = []; STEPS.forEach((st, i) => { if (!LV[st.t]) return; let start = i; while (start > 0 && STEPS[start - 1].t === 'dlg') start--;
     // chapter-1 puzzles start after egg/name; chapter 2 pot keys clash with paint 'p' -> prefix
@@ -219,7 +225,7 @@ function mapScreen() {
   resetUI(); setScene('academy'); topBar(false); academyCast({ owl: false, dragon: false, title: true });
   const L = levels();
   const st = n => '<span class="amst">' + [0, 1, 2].map(k => `<svg viewBox="0 0 24 24" class="${k < n ? 'on' : ''}"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17l-6 3.3 1.3-6.7-5-4.6 6.8-.8z"/></svg>`).join('') + '</span>';
-  const chs = [1, 2, 3, 4].map(c => { const ls = L.filter(l => l.ch === c), got = ls.reduce((a, l) => a + l.stars, 0);
+  const chs = [1, 2, 3, 4, 5].map(c => { const ls = L.filter(l => l.ch === c), got = ls.reduce((a, l) => a + l.stars, 0);
     return `<section class="amch"><h3><span>Capítulo ${c}</span>${CHN[c]}<em>${got}/${ls.length * 3} <span class="mstar">${STAR}</span></em></h3><div class="amls">${ls.map(l => `<button class="amlv ${l.open ? '' : 'lock'} ${l.next ? 'next' : ''} ${l.stars ? 'done' : ''}" data-s="${l.start}" ${l.open ? '' : 'disabled'}><b>${l.open ? esc(l.name) : '???'}</b>${l.open ? st(l.stars) : '<span class="amlk">' + LOCK + '</span>'}${l.next ? '<i>¡Siguiente!</i>' : ''}</button>`).join('')}</div></section>`; }).join('');
   setUI(`<div class="amap glass pop"><div class="amhd"><h2>Mapa de aventuras</h2><button class="btn ghost sm" id="amback">Volver</button></div><p class="amsub">Elige un nivel. Tus estrellas se guardan solas, ¡y si repites un nivel se queda tu mejor puntuación!</p><div class="amsc">${chs}</div><div class="amft"><span class="amcl">${cloudOn() ? 'Tu progreso se guarda en tu cuenta de Claude' : 'Tu progreso se guarda en este dispositivo'}</span><span class="amcb"><button class="btn ghost sm" id="amexp">Copiar código de guardado</button><button class="btn ghost sm" id="amimp">Cargar código</button></span></div></div>`);
   $('#amback').onclick = () => { sfx.tap(); transition(titleScreen); };
@@ -534,10 +540,16 @@ function restart3() { ['r0', 'r1', 'r2', 't0', 't1', 't2', 'a0', 'a1', 'a2', 'pl
 const CH4 = STEPS.length;
 function applyLook() { const L = S.look || {}; DRG.evo = !!L.evo; DRG.wing = L.wing || 0; DRG.fin = L.fin || 0; DRG.acc = S.acc || {}; refreshPortraits(); }
 const C4 = makeCh4({ S, save, $, esc, sfx, tone, audio, dialog, modal, toast, starsRow, portraits, addStars, setScene, actor, place, setUI, onClean, sparks, center, castWand, hop, transition, W, H, portraitMode, STAR, girlSVG, dragonSVG, olivia, bruma, marea, COLS, DRG, LOOKC, applyLook,
-  setCast: c => { cast = c; }, home: () => transition(titleScreen), speak, wardrobe: () => transition(wardrobe) });
+  setCast: c => { cast = c; }, home: () => transition(titleScreen), speak, wardrobe: () => transition(wardrobe), toCh5: () => { S.step = CH5; save(); transition(go); } });
 STEPS.push(...C4.steps); TITLES.push(...C4.titles);
 function restart4() { ['tp0', 'tp1', 'tp2', 'ice', 'sw', 'au0', 'au1', 'gift'].forEach(k => delete S.best[k]); S.step = CH4; save(); transition(go); }
-function chapOf(i) { return i >= CH4 ? 4 : i >= CH3 ? 3 : i >= CH2 ? 2 : 1; }
+/* ---------- chapter 5 ---------- */
+const CH5 = STEPS.length;
+const C5 = makeCh5({ S, save, $, esc, sfx, tone, audio, dialog, modal, toast, starsRow, portraits, addStars, setScene, actor, place, setUI, onClean, sparks, center, castWand, hop, transition, W, H, portraitMode, STAR, girlSVG, dragonSVG, olivia, penguin, telmo, enredo, marea, brumaPaint: C4.brumaPaint, PCOL: C4.PCOL, DRG, duckMusic,
+  setCast: c => { cast = c; }, home: () => transition(titleScreen), speak });
+STEPS.push(...C5.steps); TITLES.push(...C5.titles);
+function restart5() { C5.KEYS.forEach(k => delete S.best[k]); S.step = CH5; save(); transition(go); }
+function chapOf(i) { return i >= CH5 ? 5 : i >= CH4 ? 4 : i >= CH3 ? 3 : i >= CH2 ? 2 : 1; }
 
 /* ---------- wardrobe: accessories for the dragon, unlocked with stars ---------- */
 const LOCK = '<svg viewBox="0 0 24 24" width="14" height="14"><rect x="5" y="10" width="14" height="11" rx="2.5" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>';
@@ -574,6 +586,6 @@ if (S.accSeen == null) S.accSeen = ACC.filter(a => a.need <= totalStars()).lengt
 applyLook();
 const boot = () => { refreshPortraits(); document.getElementById('loader')?.remove(); titleScreen(); if (__TEST__) testMode(); };
 Promise.race([Promise.all([prepGirl(S.av || defaultAv()), preload('academy')]), new Promise(ok => setTimeout(ok, 6000))]).then(boot, boot)
-  .then(async () => { for (const k of ['lake', 'valley', 'flight', 'forest', 'mountain', 'sea', 'deep']) await preload(k); });
+  .then(async () => { for (const k of ['lake', 'valley', 'flight', 'forest', 'mountain', 'sea', 'deep', 'cellar']) await preload(k); });
 initCloud(() => { applyLook(); if (document.querySelector('#ui .logo') && !document.querySelector('.modal')) titleScreen(); else if (document.querySelector('.amap') && !document.querySelector('.modal')) mapScreen(); });
-window.__game = { S, go, STEPS, CH2, CH3, CH4, mapScreen, levels, wardrobe, DRG, applyLook };
+window.__game = { S, go, STEPS, CH2, CH3, CH4, CH5, C5, mapScreen, levels, wardrobe, DRG, applyLook };

@@ -92,11 +92,19 @@ const INNER = {
   bunny: () => cub('bunny'), fox: () => cub('fox'), brisa: () => cub('brisa'),
   penguin: () => { const p = l => pic('penguin', l); return p('sh') + p('body') + g('p-wl', p('wingL')) + g('p-wr', p('wingR')) + p('scarf') + p('front') + g('blink', p('eyes')); },
   marea: () => { const p = l => pic('marea', l); return g('m-tail', p('tail')) + p('body') + g('blink', p('eyes')) + g('m-flip', p('flip')); },
+  telmo: () => { const p = l => pic('telmo', l); return p('sh') + p('body') + p('wingL') + g('t-wr', p('wingR')) + g('t-head', p('head'), g('blink', p('eyes')), p('front')); },
+  enredo: () => { const p = l => pic('enredo', l); return p('sh') + g('e-tail', p('tail')) + p('body') + p('front') + g('e-head', p('head'), g('blink', p('eyes'))); },
   bruma: () => { const p = l => pic('bruma', l); return p('body') + g('blink', p('eyes')) + p('front'); }
 };
 const cub = c => pic(c, 'sh') + g('f-tail', pic(c, 'tail')) + pic(c, 'body') + g('c-head', pic(c, 'head'), g('blink', pic(c, 'eyes')), RIGS[c].l.front ? pic(c, 'front') : '');
 const friend = k => (cls = '') => wrap(box(k), cls, INNER[k]());
-export const olivia = friend('olivia'), bunny = friend('bunny'), fox = friend('fox'), penguin = friend('penguin'), bruma = friend('bruma'), brisa = friend('brisa'), marea = friend('marea');
+export const olivia = friend('olivia'), bunny = friend('bunny'), fox = friend('fox'), penguin = friend('penguin'), bruma = friend('bruma'), brisa = friend('brisa'), marea = friend('marea'), telmo = friend('telmo'), enredo = friend('enredo');
+/* a character's layers flattened on a canvas; box = part of the drawing to keep */
+export async function drawChar(ch, layers, [bx, by, bw, bh]) {
+  const c = document.createElement('canvas'); c.width = bw; c.height = bh; const x = c.getContext('2d');
+  for (const l of layers) { const [a, b, w, h] = RIGS[ch].l[l]; x.drawImage(await loadImg(DATA[ch + '__' + l]), a - bx, b - by, w, h); }
+  return c;
+}
 export const egg = (cls = '') => wrap(box('egg'), cls, '<defs><radialGradient id="eGlow"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".85"/><stop offset="1" stop-color="#b48cf0" stop-opacity="0"/></radialGradient></defs><circle class="e-glow" cx="200" cy="250" r="200" fill="url(#eGlow)"/>' + pic('egg', 'body')
   + '<g class="cracks" transform="scale(2)" fill="none" stroke-linecap="round" stroke-linejoin="round">' + ['M100 50 L 90 78 L 108 94 L 96 118', 'M90 78 L 60 90 M 108 94 L 136 86 L 146 104', 'M96 118 L 78 144 M 96 118 L 120 138 L 112 162'].map((d, i) => `<g class="c${i + 1}"><path d="${d}" stroke="#ffe9a8" stroke-width="7" opacity=".7"/><path d="${d}" stroke="#4a2a90" stroke-width="3.4"/></g>`).join('') + '</g>');
 export const pedestal = () => wrap(box('ped'), '', pic('ped', 'body'));
@@ -110,9 +118,9 @@ export const iconIn = (n, x, y, s) => `<image x="${x}" y="${y}" width="${s}" hei
 export const STAR = obj('star', 'starI');
 
 /* ---------- portraits: same drawings, cropped by viewBox ---------- */
-const CROP = { g: '216 36 420 420', d: '96 60 440 390', o: '80 -10 440 440', b: '30 60 560 420', bunny: '66 -46 340 380', fox: '74 -8 326 340', peng: '76 -10 330 330', k: '70 40 334 300', m: '24 24 400 370' };
+const CROP = { g: '216 36 420 420', d: '96 60 440 390', o: '80 -10 440 440', b: '30 60 560 420', bunny: '66 -46 340 380', fox: '74 -8 326 340', peng: '76 -10 330 330', k: '70 40 334 300', m: '24 24 400 370', t: '100 24 360 360', e: '10 -50 500 500' };
 export function portrait(kind, cfg) {
   if (kind === 'x') return obj('star');
-  const inner = kind === 'g' ? girlInner(cfg) : kind === 'd' ? dragonInner() : INNER[{ o: 'olivia', b: 'bruma', bunny: 'bunny', fox: 'fox', peng: 'penguin', k: 'brisa', m: 'marea' }[kind]]();
+  const inner = kind === 'g' ? girlInner(cfg) : kind === 'd' ? dragonInner() : INNER[{ o: 'olivia', b: 'bruma', bunny: 'bunny', fox: 'fox', peng: 'penguin', k: 'brisa', m: 'marea', t: 'telmo', e: 'enredo' }[kind]]();
   return wrap(CROP[kind], '', inner, 'xMidYMid slice');
 }

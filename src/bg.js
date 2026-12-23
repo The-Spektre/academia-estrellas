@@ -1,15 +1,19 @@
 /* Fondos: ilustraciones por capas (img/), en horizontal (L) y vertical (P), con lo que se mueve dibujado encima. */
 import REG from './valley.json';
 const R0 = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
-const SPARK = (x, y, r) => `M${x} ${y - r}Q${x + r * .12} ${y - r * .12} ${x + r} ${y}Q${x + r * .12} ${y + r * .12} ${x} ${y + r}Q${x - r * .12} ${y + r * .12} ${x - r} ${y}Q${x - r * .12} ${y - r * .12} ${x} ${y - r}Z`;
+/* what moves on its own is a small HTML dot that only changes transform and opacity: the graphics chip slides it
+   without repainting a full screen drawing on every frame (that load is too much for some phones) */
+const LAYH = 900;
+const dots = (n, y0, y1, seed, cls, size, dur, sway = '') => { const R = R0(seed); let s = ''; for (let i = 0; i < n; i++) s += `<i class="${cls}" style="left:${(R() * 100).toFixed(1)}%;top:${((y0 + R() * (y1 - y0)) / LAYH * 100).toFixed(1)}%;--s:${size(R).toFixed(0)}px;animation-delay:-${(R() * dur).toFixed(1)}s;animation-duration:${(dur * (.8 + R() * .6)).toFixed(1)}s${sway}"></i>`; return s; };
+const few = n => matchMedia('(pointer:coarse)').matches ? Math.ceil(n / 2) : n;
 /* a few stars that breathe slowly over the painted sky */
-const twinkles = (n, h, seed) => { const R = R0(seed); let s = ''; for (let i = 0; i < n; i++) { const x = Math.round(R() * 1600), y = Math.round(R() * h); s += `<path class="tw" style="animation-delay:${(R() * 5).toFixed(1)}s;animation-duration:${(3.5 + R() * 3).toFixed(1)}s" d="${SPARK(x, y, Math.round(5 + R() * 7))}" fill="#fff6d8"/>`; } return s; };
-const flies = (n, y0, y1, seed, c = ['#fff3a0', '#fffbe0']) => { const R = R0(seed); let s = ''; for (let i = 0; i < n; i++) { const x = (R() * 1600).toFixed(0), y = (y0 + R() * (y1 - y0)).toFixed(0); s += `<g class="fly" style="animation-delay:${(R() * 6).toFixed(1)}s;animation-duration:${(6 + R() * 4).toFixed(1)}s"><circle cx="${x}" cy="${y}" r="10" fill="${c[0]}" opacity=".25"/><circle cx="${x}" cy="${y}" r="3" fill="${c[1]}"/></g>`; } return s; };
-const live = (inner, cls = '') => `<svg class="layer ${cls}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">${inner}</svg>`;
+const twinkles = (n, h, seed) => dots(few(n), 0, h, seed, 'tw', R => 10 + R() * 12, 5);
+const flies = (n, y0, y1, seed, c = '#fff3a0') => dots(few(n), y0, y1, seed, 'fly', () => 18, 8, `;--c:${c}`);
+const live = (inner, cls = '') => `<div class="layer dots ${cls}">${inner}</div>`;
 const im = (n, cls = '') => `<div class="layer im ${cls}" style="--l:url(img/${n[0]}L_${n[1]}.webp);--p:url(img/${n[0]}P_${n[1]}.webp)"></div>`;
 const lw = (k, ...inner) => `<div class="lw" data-k="${k}">${inner.join('')}</div>`;
 
-export const SCENES = { academy: 'abc', lake: 'ab', valley: 'a', flight: 'a', forest: 'abc', mountain: 'ab', sea: 'abc', deep: 'a' };
+export const SCENES = { academy: 'abc', lake: 'ab', valley: 'a', flight: 'a', forest: 'abc', mountain: 'ab', sea: 'abc', deep: 'a', cellar: 'ab' };
 /* loads the pictures of a scene ahead of time so it never appears half painted */
 const got = {};
 export function preload(kind) {
@@ -39,16 +43,19 @@ export function valleyBg() {
 const strip = (n, i) => `<div class="scroll s${i}"><svg viewBox="0 0 3200 900" preserveAspectRatio="xMinYMax meet"><image href="img/${n}_s${i}.webp" x="0" y="440" width="1601" height="460" preserveAspectRatio="none"/><image href="img/${n}_s${i}.webp" x="1600" y="440" width="1600" height="460" preserveAspectRatio="none"/></svg></div>`;
 export const flightBg = () => `<div class="bg flight">${im(['flight', 'a'], 'flat')}${live(twinkles(10, 260, 4), 'flat')}${[1, 2, 3].map(i => strip('flight', i)).join('')}</div>`;
 export function deepBg() {
-  const R = R0(91); let bub = ''; for (let i = 0; i < 24; i++) { const x = (R() * 1600).toFixed(0), y = (250 + R() * 650).toFixed(0), r = 4 + R() * 8; bub += `<g class="bub" style="animation-delay:${(R() * 6).toFixed(1)}s;animation-duration:${(7 + R() * 5).toFixed(1)}s"><circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="#dff6ff" fill-opacity=".18" stroke="#e6faff" stroke-width="1.8" opacity=".8"/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${(r * .24).toFixed(1)}" fill="#fff"/></g>`; }
+  const bub = dots(few(24), 250, 900, 91, 'bub', R => 10 + R() * 16, 9);
   return `<div class="bg deep">${im(['deep', 'a'], 'flat')}${live(bub, 'flat')}${[1, 2, 3].map(i => strip('deep', i)).join('')}</div>`;
 }
 
 /* ---------- crystal forest: data-c says how many layers have got their colour back ---------- */
-export const forestBg = (level = 0) => `<div class="bg forest" data-c="${level}" data-par>${lw(4, im(['forest', 'a'], 'fo0'), live(twinkles(14, 400, 31), 'fo0'))}${lw(12, im(['forest', 'b'], 'fo1'))}${lw(20, im(['forest', 'c'], 'fo2'), live(flies(14, 480, 860, 17, ['#bff4ff', '#ffffff']), 'fo2'))}</div>`;
+export const forestBg = (level = 0) => `<div class="bg forest" data-c="${level}" data-par>${lw(4, im(['forest', 'a'], 'fo0'), live(twinkles(14, 400, 31), 'fo0'))}${lw(12, im(['forest', 'b'], 'fo1'))}${lw(20, im(['forest', 'c'], 'fo2'), live(flies(14, 480, 860, 17, '#bff4ff'), 'fo2'))}</div>`;
 
 /* ---------- thunder mountains ---------- */
 const BOLT = (cls, x, y, k) => `<g class="bolt ${cls}" transform="translate(${x} ${y}) scale(${k})"><path d="M10 0 L -24 108 L 14 98 L -34 240 L 56 82 L 14 92 L 44 0 Z" fill="#ffe27a" stroke="#ffe27a" stroke-width="16" stroke-linejoin="round" opacity=".35"/><path d="M10 0 L -24 108 L 14 98 L -34 240 L 56 82 L 14 92 L 44 0 Z" fill="#fffbe0" stroke="#ffd84a" stroke-width="4" stroke-linejoin="round"/></g>`;
 export const mountainBg = (storm = 1) => `<div class="bg mountain${storm ? ' storm' : ''}" data-par>${lw(4, im(['mountain', 'a']), live(twinkles(14, 380, 23)), `<svg class="layer" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice">${BOLT('b1', 560, 130, 1)}${BOLT('b2', 1010, 120, .9)}</svg><div class="stormcl">${[[4, 0, 46], [30, -3, 40], [58, -2, 48], [84, 1, 42]].map(([x, y, w]) => `<img src="img/stormcloud.webp" alt="" style="left:${x - 16}%;top:${y}%;width:max(${w * .62}%,230px)">`).join('')}</div>`)}${lw(18, im(['mountain', 'b']))}<div class="flashsky"></div><div class="snow"></div></div>`;
+
+/* ---------- Telmo's cellar ---------- */
+export const cellarBg = () => `<div class="bg cellar" data-par>${lw(4, im(['cellar', 'a']), live(flies(8, 300, 700, 61)))}${lw(14, im(['cellar', 'b']))}</div>`;
 
 /* ---------- aurora sea ---------- */
 const AUR = ['#7fe0b0', '#8fd3ff', '#c9a6ff', '#ff9ccf'];
